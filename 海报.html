@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>单词钓鱼 · 宣传海报（A4）</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #0a3d62;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  /* A4 竖版：210mm × 297mm */
+  .poster {
+    width: 210mm;
+    height: 297mm;
+    min-height: 297mm;
+    background: linear-gradient(165deg, #81d4fa 0%, #4fc3f7 34%, #0288d1 34.2%, #01579b 100%);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 24px 70px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+  }
+  .bubbles { position: absolute; inset: 0; pointer-events: none; }
+  .bubbles span { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.1); }
+  .b1 { width: 90mm; height: 90mm; top: 95mm; left: -20mm; }
+  .b2 { width: 50mm; height: 50mm; top: 150mm; right: -10mm; }
+  .b3 { width: 30mm; height: 30mm; top: 120mm; left: 60mm; }
+  .b4 { width: 60mm; height: 60mm; top: 220mm; left: 30mm; }
+
+  .hero { text-align: center; padding: 14mm 8mm 6mm; position: relative; z-index: 2; }
+  .hook { font-size: 44px; }
+  .hero h1 { font-size: 44px; color: #fff; text-shadow: 0 3px 14px rgba(0,40,80,0.5); letter-spacing: 4px; margin: 2px 0; }
+  .hero .en { color: #e1f5fe; font-size: 14px; letter-spacing: 6px; font-weight: 600; }
+  .hero .slogan { margin-top: 10px; display: inline-block; background: rgba(255,255,255,0.92); color: #01579b; font-size: 14px; font-weight: 700; padding: 6px 20px; border-radius: 999px; }
+
+  .fish-line { display: flex; justify-content: center; gap: 12px; font-size: 28px; margin: 6px 0 10px; position: relative; z-index: 2; }
+  .fish-line span:nth-child(2) { font-size: 38px; }
+
+  .content { background: rgba(255,255,255,0.96); margin: 0 8mm; border-radius: 16px; padding: 12mm 10mm 8mm; position: relative; z-index: 3; box-shadow: 0 8px 24px rgba(0,40,80,0.22); flex: 1; }
+  .section-title { font-size: 17px; color: #01579b; font-weight: 800; margin-bottom: 10px; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+  .feature { background: #e3f2fd; border-radius: 12px; padding: 10px; }
+  .feature .ico { font-size: 22px; }
+  .feature h4 { font-size: 13px; color: #01579b; margin: 3px 0 2px; }
+  .feature p { font-size: 10.5px; color: #5c7c94; line-height: 1.45; }
+
+  .levels-title { font-size: 15px; color: #01579b; font-weight: 800; margin-bottom: 8px; }
+  .levels { display: flex; gap: 6px; margin-bottom: 14px; }
+  .lv { flex: 1; text-align: center; background: linear-gradient(180deg, #e3f2fd, #bbdefb); border-radius: 10px; padding: 8px 2px; }
+  .lv .em { font-size: 21px; }
+  .lv b { display: block; font-size: 10px; color: #01579b; margin-top: 3px; }
+  .lv small { font-size: 8.5px; color: #5c7c94; }
+
+  .ai-box { background: linear-gradient(135deg, #f3e5f5, #e8eaf6); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+  .ai-box h4 { font-size: 13px; color: #6a1b9a; margin-bottom: 4px; }
+  .ai-box p { font-size: 10.5px; color: #5c7c94; line-height: 1.6; }
+
+  /* 二维码区域 */
+  .qr-zone { display: flex; align-items: center; justify-content: center; gap: 14px; background: #f5fbff; border: 2px dashed #81d4fa; border-radius: 12px; padding: 10px 14px; }
+  .qr-box { width: 30mm; height: 30mm; flex-shrink: 0; background: #fff; border-radius: 8px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .qr-box img { width: 100%; height: 100%; object-fit: contain; }
+  .qr-text b { display: block; font-size: 14px; color: #01579b; margin-bottom: 4px; }
+  .qr-text p { font-size: 10.5px; color: #5c7c94; line-height: 1.5; }
+  .qr-text .hint { font-size: 9px; color: #90a4ae; margin-top: 4px; }
+
+  .footer { text-align: center; font-size: 10px; color: #b3e5fc; padding: 5mm 0 4mm; position: relative; z-index: 2; }
+  .footer b { color: #fff; }
+
+  @media screen {
+    body { padding: 20px; }
+    .poster { transform-origin: top center; }
+  }
+  @page { size: A4 portrait; margin: 0; }
+  @media print {
+    body { background: #fff; padding: 0; display: block; }
+    .poster { box-shadow: none; width: 210mm; height: 297mm; }
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="bubbles">
+    <span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span>
+  </div>
+
+  <div class="hero">
+    <div class="hook">🎣</div>
+    <h1>单词钓鱼</h1>
+    <div class="en">WORD FISHING</div>
+    <div class="slogan">钓起单词 · 赚金币 · 闯五关</div>
+  </div>
+
+  <div class="fish-line">
+    <span>🐠</span><span>🐟</span><span>🐡</span><span>🐬</span>
+  </div>
+
+  <div class="content">
+    <div class="section-title">🎯 为什么玩</div>
+    <div class="features">
+      <div class="feature">
+        <div class="ico">🧠</div><h4>看中文钓英文</h4>
+        <p>蓄力甩竿，在鱼群里精准钓起正确单词</p>
+      </div>
+      <div class="feature">
+        <div class="ico">🔊</div><h4>真人发音</h4>
+        <p>点喇叭听读音，钓对自动朗读，听说一起练</p>
+      </div>
+      <div class="feature">
+        <div class="ico">🛒</div><h4>金币换道具</h4>
+        <p>提示、冻结时间、护盾、双倍金币</p>
+      </div>
+      <div class="feature">
+        <div class="ico">📖</div><h4>单词本沉淀</h4>
+        <p>钓过的单词自动收录，随时复习</p>
+      </div>
+    </div>
+
+    <div class="levels-title">🏁 五个难度等级</div>
+    <div class="levels">
+      <div class="lv"><div class="em">🏖️</div><b>浅滩初探</b><small>日常词</small></div>
+      <div class="lv"><div class="em">🪸</div><b>珊瑚花园</b><small>生活词</small></div>
+      <div class="lv"><div class="em">🌊</div><b>深海秘境</b><small>学科词</small></div>
+      <div class="lv"><div class="em">🌀</div><b>暗流涌动</b><small>抽象词</small></div>
+      <div class="lv"><div class="em">👑</div><b>深渊宝藏</b><small>进阶词</small></div>
+    </div>
+
+    <div class="ai-box">
+      <h4>🤖 AI 辅助语言学习</h4>
+      <p>本地难度自适应算法，根据答题表现动态调整鱼群速度与干扰项；内置 150 词核心词库，预置 AI 生成的释义与例句；浏览器语音合成实时朗读单词。完全离线可玩。</p>
+    </div>
+
+    <div class="qr-zone">
+      <div class="qr-box" id="qrBox">
+        <img src="data:image/png;base64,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" alt="项目二维码" />
+      </div>
+      <div class="qr-text">
+        <b>📱 扫码在 WorkBuddy 云端试玩</b>
+        <p>用 WorkBuddy 扫描二维码，即可在云端环境直接打开《单词钓鱼》，无需本地安装任何环境。</p>
+        <p class="hint">扫描后如遇问题，请检查网络或使用 WorkBuddy 最新版本。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    人工智能辅助语言学习 · 第三次项目 &nbsp;|&nbsp; <b>从想法到可交付的语言学习产品</b>
+  </div>
+</div>
+</body>
+</html>

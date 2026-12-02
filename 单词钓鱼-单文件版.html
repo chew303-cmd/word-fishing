@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="iP4Wwi5uPGqXojQEERb9Ko">
+<head data-page-node-id="4EpyRR0MaHaoGhtPzlmau6">
+<meta charset="UTF-8" data-page-node-id="ky3NA43G4BD4zEDCFqUAb5" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-page-node-id="baUtDOa8H2zDKn00zF1YOc" />
+<title>单词钓鱼 · Word Fishing</title>
+<style>
+/* ============================================================
+ * style.css — 单词钓鱼 · 海洋卡通风格 · 响应式
+ * ============================================================ */
+:root {
+  --primary: #0288d1;
+  --primary-light: #4fc3f7;
+  --primary-dark: #01579b;
+  --accent: #ff9800;
+  --accent-light: #ffd54f;
+  --gold: #ffc107;
+  --text: #1a3a52;
+  --text-light: #5c7c94;
+  --white: #fff;
+  --shadow: 0 8px 24px rgba(2, 73, 120, 0.18);
+  --shadow-lg: 0 12px 36px rgba(2, 73, 120, 0.25);
+  --radius: 18px;
+  --radius-sm: 12px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  color: var(--text);
+  background: linear-gradient(160deg, #e3f7ff 0%, #c8ecff 50%, #a8ddf7 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#app { max-width: 520px; margin: 0 auto; min-height: 100vh; position: relative; }
+
+/* ---------------- 屏幕切换 ---------------- */
+.screen { display: none; min-height: 100vh; position: relative; }
+.screen.active { display: flex; flex-direction: column; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+/* ---------------- 通用按钮 ---------------- */
+.btn {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.btn:active { transform: scale(0.95); }
+.btn-primary { background: linear-gradient(135deg, #0288d1, #00acc1); color: #fff; box-shadow: 0 4px 14px rgba(2, 136, 209, 0.4); }
+.btn-primary:hover { box-shadow: 0 6px 20px rgba(2, 136, 209, 0.5); }
+.btn-ghost { background: rgba(255, 255, 255, 0.85); color: var(--primary-dark); border: 2px solid #b3e5fc; }
+.btn-ghost:hover { background: #fff; }
+.btn-lg { padding: 15px 32px; font-size: 17px; }
+.btn-sm { padding: 8px 16px; font-size: 13px; }
+.btn-icon { width: 42px; height: 42px; padding: 0; border-radius: 50%; background: rgba(255,255,255,0.9); color: var(--primary-dark); font-size: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.btn-icon.small { width: 34px; height: 34px; font-size: 16px; }
+.link-btn { background: none; border: none; color: var(--primary); font-size: 14px; text-decoration: underline; cursor: pointer; padding: 8px; font-family: inherit; }
+
+/* ---------------- 首页 ---------------- */
+#screen-home { background: linear-gradient(180deg, #81d4fa 0%, #b3e5fc 38%, #4fc3f7 38.2%, #0277bd 100%); justify-content: center; align-items: center; }
+.home-waves { position: absolute; top: 0; left: 0; right: 0; height: 38%; overflow: hidden; }
+.hw { position: absolute; border-radius: 50%; background: rgba(255,255,255,0.18); }
+.hw1 { width: 280px; height: 280px; top: -140px; left: -80px; }
+.hw2 { width: 180px; height: 180px; top: -60px; right: -50px; }
+.hw3 { width: 120px; height: 120px; top: 30px; left: 40%; }
+.home-inner { position: relative; z-index: 2; text-align: center; padding: 30px 24px; width: 100%; display: flex; flex-direction: column; align-items: center; }
+.logo-emoji { font-size: 72px; filter: drop-shadow(0 6px 10px rgba(0,0,0,0.2)); animation: float 3s ease-in-out infinite; }
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.logo h1 { font-size: 38px; color: #fff; text-shadow: 0 3px 12px rgba(0,60,100,0.4); margin: 8px 0 4px; letter-spacing: 2px; }
+.logo .sub { color: #e1f5fe; font-size: 14px; margin-bottom: 28px; }
+
+.home-stats { display: flex; gap: 12px; margin-bottom: 28px; width: 100%; max-width: 380px; }
+.stat-card { flex: 1; background: rgba(255,255,255,0.92); border-radius: var(--radius); padding: 14px 6px; box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; }
+.stat-card .si { font-size: 26px; }
+.stat-card b { font-size: 22px; color: var(--primary-dark); margin: 2px 0; }
+.stat-card small { font-size: 12px; color: var(--text-light); }
+
+.home-btns { display: flex; flex-direction: column; gap: 12px; width: 100%; max-width: 320px; }
+.home-row { display: flex; gap: 10px; }
+.home-row .btn { flex: 1; padding: 13px 8px; font-size: 14px; }
+.home-tip { color: #e1f5fe; font-size: 12px; margin-top: 16px; opacity: 0.9; }
+
+/* ---------------- 顶栏 ---------------- */
+.topbar { display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; background: rgba(255,255,255,0.9); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.topbar h2 { font-size: 18px; color: var(--primary-dark); }
+.coin-pill { background: #fff8e1; border: 2px solid var(--gold); border-radius: 999px; padding: 6px 14px; font-size: 14px; color: #8d6e00; font-weight: 700; }
+
+/* ---------------- 关卡选择 ---------------- */
+#screen-levels, #screen-words, #screen-shop { background: linear-gradient(160deg, #e8f8ff, #d4f0ff); }
+.levels-body { flex: 1; padding: 16px; overflow-y: auto; }
+.chapter-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
+.chapter-tab { flex-shrink: 0; padding: 9px 14px; border-radius: 999px; border: 2px solid #b3e5fc; background: #fff; color: var(--primary-dark); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.chapter-tab.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.chapter-tab.locked { opacity: 0.5; }
+
+.chapter-info { display: flex; gap: 14px; align-items: center; background: #fff; border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 20px; }
+.chapter-emoji { font-size: 48px; flex-shrink: 0; }
+.chapter-info h3 { font-size: 20px; color: var(--primary-dark); margin-bottom: 4px; }
+.chapter-info p { font-size: 13px; color: var(--text-light); line-height: 1.5; }
+.chapter-info .chapter-meta { font-size: 12px; color: var(--accent); margin-top: 6px; font-weight: 600; }
+
+.level-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.level-card { position: relative; background: #fff; border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); text-align: center; }
+.level-card.big { grid-column: 1 / -1; padding: 24px; }
+.level-badge { position: absolute; top: 10px; right: 12px; font-size: 11px; background: #e8f5e9; color: #2e7d32; padding: 3px 10px; border-radius: 999px; }
+.level-stars { font-size: 30px; margin: 6px 0; }
+.level-stars span { color: #e0e0e0; }
+.level-stars span.on { color: var(--gold); }
+.level-card h4 { font-size: 18px; margin: 6px 0; color: var(--primary-dark); }
+.level-card p { font-size: 13px; color: var(--text-light); margin-bottom: 14px; }
+
+/* ---------------- 单词本 ---------------- */
+.shop-body { flex: 1; padding: 16px; overflow-y: auto; }
+.shop-tip { font-size: 13px; color: var(--text-light); line-height: 1.6; margin-bottom: 14px; padding: 0 4px; }
+.word-filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 14px; }
+.filter-btn { flex-shrink: 0; padding: 7px 16px; border-radius: 999px; border: 2px solid #b3e5fc; background: #fff; color: var(--primary-dark); font-size: 13px; cursor: pointer; font-weight: 600; }
+.filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.word-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.word-card { background: #fff; border-radius: var(--radius-sm); padding: 14px; box-shadow: 0 3px 12px rgba(0,0,0,0.06); }
+.word-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.word-card-head b { font-size: 17px; color: var(--primary-dark); }
+.speak-btn { border: none; background: #e3f2fd; border-radius: 50%; width: 30px; height: 30px; cursor: pointer; font-size: 14px; }
+.word-zh { font-size: 14px; color: var(--accent); font-weight: 600; margin-bottom: 6px; }
+.word-ex { font-size: 12px; line-height: 1.4; }
+.word-ex-zh { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+.word-meta { font-size: 10px; color: #90a4ae; margin-top: 8px; }
+.empty-tip { grid-column: 1 / -1; text-align: center; color: var(--text-light); padding: 40px 20px; font-size: 14px; }
+
+/* ---------------- 商店 ---------------- */
+.shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.shop-card { background: #fff; border-radius: var(--radius); padding: 18px 14px; box-shadow: var(--shadow); text-align: center; }
+.shop-emoji { font-size: 42px; margin-bottom: 8px; }
+.shop-card h4 { font-size: 16px; color: var(--primary-dark); margin-bottom: 6px; }
+.shop-desc { font-size: 12px; color: var(--text-light); min-height: 36px; line-height: 1.5; }
+.shop-owned { font-size: 12px; color: var(--accent); margin: 8px 0; font-weight: 600; }
+
+/* ---------------- 游戏页 ---------------- */
+#screen-game { background: #0277bd; }
+.hud { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: rgba(255,255,255,0.95); z-index: 10; }
+.hud-mid { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.hud-lives { font-size: 15px; }
+.hud-lives span.lost { filter: grayscale(1); opacity: 0.4; }
+.hud-level { font-size: 12px; color: var(--text-light); font-weight: 600; }
+.hud-right { display: flex; align-items: center; gap: 6px; }
+.hud-chip { background: #e3f2fd; border-radius: 999px; padding: 5px 9px; font-size: 12px; font-weight: 700; color: var(--primary-dark); white-space: nowrap; }
+.hud-chip.coin { background: #fff8e1; color: #8d6e00; }
+.hud-chip.timer { background: #fce4ec; color: #c2185b; }
+
+.prompt-bar { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 16px; background: rgba(255,255,255,0.95); z-index: 10; }
+.prompt-label { font-size: 12px; color: var(--text-light); }
+.prompt-word { font-size: 22px; font-weight: 800; color: var(--primary-dark); }
+.prompt-speak { border: none; background: #e3f2fd; border-radius: 50%; width: 32px; height: 32px; cursor: pointer; font-size: 15px; }
+
+.canvas-wrap { flex: 1; position: relative; min-height: 300px; overflow: hidden; }
+#gameCanvas { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+.hint-chip { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.45); color: #fff; font-size: 11px; padding: 6px 14px; border-radius: 999px; white-space: nowrap; pointer-events: none; }
+
+.prop-bar { display: flex; justify-content: space-around; padding: 8px 10px; background: rgba(255,255,255,0.95); z-index: 10; }
+.prop-btn { position: relative; display: flex; flex-direction: column; align-items: center; background: #f0f8ff; border: 2px solid #b3e5fc; border-radius: var(--radius-sm); padding: 6px 12px; cursor: pointer; min-width: 64px; }
+.prop-btn:active { transform: scale(0.94); }
+.prop-emoji { font-size: 22px; }
+.prop-name { font-size: 10px; color: var(--primary-dark); font-weight: 600; margin-top: 2px; }
+.prop-count { position: absolute; top: -6px; right: -6px; background: var(--accent); color: #fff; border-radius: 999px; min-width: 18px; height: 18px; font-size: 10px; line-height: 18px; font-weight: 700; }
+
+/* ---------------- 弹窗 ---------------- */
+.modal-mask { position: fixed; inset: 0; background: rgba(0, 30, 60, 0.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+.modal-mask.show { display: flex; animation: fadeIn 0.2s; }
+.modal { background: #fff; border-radius: 24px; width: 100%; max-width: 400px; padding: 26px 22px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); max-height: 85vh; overflow-y: auto; }
+.modal h3 { text-align: center; font-size: 22px; color: var(--primary-dark); margin-bottom: 16px; }
+.modal-btns { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 20px; }
+.modal-btns .btn { flex: 1; min-width: 100px; }
+
+.result-stars { text-align: center; font-size: 46px; margin-bottom: 16px; }
+.result-stars span { color: #e0e0e0; }
+.result-stars span.on { color: var(--gold); animation: pop 0.4s ease; }
+@keyframes pop { 0% { transform: scale(0); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+.result-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+.result-grid > div { background: #f0f8ff; border-radius: 12px; padding: 10px 4px; text-align: center; }
+.result-grid b { display: block; font-size: 20px; color: var(--primary-dark); }
+.result-grid small { font-size: 11px; color: var(--text-light); }
+.result-tip { text-align: center; font-size: 14px; color: var(--text-light); }
+.help-list p { font-size: 14px; line-height: 1.7; margin-bottom: 10px; color: var(--text); }
+.help-list b { color: var(--primary-dark); }
+
+/* ---------------- Toast ---------------- */
+.toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%) translateY(20px); background: rgba(0, 40, 70, 0.92); color: #fff; padding: 10px 20px; border-radius: 999px; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s; z-index: 200; white-space: nowrap; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------------- 响应式 ---------------- */
+@media (min-width: 600px) {
+  #app { max-width: 520px; box-shadow: 0 0 40px rgba(0,0,0,0.1); }
+}
+@media (max-width: 360px) {
+  .logo h1 { font-size: 32px; }
+  .home-row .btn { font-size: 12px; padding: 12px 4px; }
+  .result-grid { grid-template-columns: repeat(2, 1fr); }
+  .prop-btn { min-width: 56px; padding: 6px 8px; }
+  .prop-name { font-size: 9px; }
+}
+@media (max-height: 700px) {
+  .logo-emoji { font-size: 56px; }
+  .logo h1 { font-size: 30px; }
+  .home-stats { margin-bottom: 18px; }
+}
+
+</style>
+</head>
+<body data-page-node-id="g48jAH7k5MOyHLwiYN6X8j">
+<div id="app" data-page-node-id="Lc1v7MPOW2EKBJ1cGYaivp">
+
+  <!-- ============================ 首页 ============================ -->
+  <section class="screen active" id="screen-home" data-page-node-id="psQpCrfUwTfUCIFblAcWvd">
+    <div class="home-waves" data-page-node-id="XLlD1Fm5jyUbBevD5d527q">
+      <div class="hw hw1" data-page-node-id="iExWlnZ3RXqxir8APpdvY8"></div>
+      <div class="hw hw2" data-page-node-id="viOzV6d20g1nPobsK23evA"></div>
+      <div class="hw hw3" data-page-node-id="INcEWlR6lcE0Ses9fHBXxp"></div>
+    </div>
+    <div class="home-inner" data-page-node-id="NDH98msgUenxEotwUwH6KH">
+      <div class="logo" data-page-node-id="SmyPqZS6AGpMh6l6JKJruh">
+        <div class="logo-emoji" data-page-node-id="QzqHTSFrpd48dPGSiwjLBC">🎣</div>
+        <h1 data-page-node-id="2RjK82RwZiESBz6qFkHpWD">单词钓鱼</h1>
+        <p class="sub" data-page-node-id="9Pwo52YWXmEZpvfQogT74r">Word Fishing · 钓起单词，赚金币，换道具</p>
+      </div>
+
+      <div class="home-stats" data-page-node-id="gCy8JKTHBG2QUIFkTq93Ci">
+        <div class="stat-card" data-page-node-id="9PC1JBD0xFqCFCqNVsB7vC"><span class="si" data-page-node-id="EBMBGds3xPxj5gv7H2DmiO">🪙</span><b id="homeCoins" data-page-node-id="AzGGy4pZOIGoFLZzzuXHE8">0</b><small data-page-node-id="vNAiiJyE81KmdEdKbDSWmq">金币</small></div>
+        <div class="stat-card" data-page-node-id="MpYEMblDpdOfrRdfCZ3bhg"><span class="si" data-page-node-id="PWTRQJxCZSmGMKKAlyUuUJ">⭐</span><b id="homeStars" data-page-node-id="eyLOfBRUhWGDSuEfEShyey">0</b><small data-page-node-id="tR58Lnwdzefn7AwouUUOAs">星星</small></div>
+        <div class="stat-card" data-page-node-id="KtF789MjLNcsDVeKKpXYVA"><span class="si" data-page-node-id="RfkhY516RClV8zaLgsejiI">🏁</span><b id="homeCleared" data-page-node-id="ODxrvE8TIy5eAIeC5i6ugB">0</b><small data-page-node-id="Rm6BzTsMTLfBoUqhzMBJmK">通关</small></div>
+      </div>
+
+      <div class="home-btns" data-page-node-id="G8h54EnKNtILLDAM79Ysdk">
+        <button class="btn btn-primary btn-lg" id="btnPlay" data-page-node-id="nZXYzV8wcqcaIyuR2Xr6Ry">开始钓鱼</button>
+        <div class="home-row" data-page-node-id="mtTxzgLoif0Jz2O00zQBlv">
+          <button class="btn btn-ghost btn-lg" id="btnShopHome" data-page-node-id="rEHbQh5L5zfa6q1r22N9MY">🛒 道具商店</button>
+          <button class="btn btn-ghost btn-lg" id="btnWordsHome" data-page-node-id="HcBSYns0xAA9j1G8BwpJzx">📖 我的单词本</button>
+        </div>
+      </div>
+
+      <button class="link-btn" id="btnHelp" data-page-node-id="fbOYE6xIquACkvw7ZqosLQ">玩法说明 · 五種关卡</button>
+      <p class="home-tip" data-page-node-id="CIr4AhoEXy9NH1pLohBQFq">按住水面蓄力，松手甩竿，把正确的那条单词鱼钓起来</p>
+    </div>
+  </section>
+
+  <!-- ========================== 关卡选择 ========================== -->
+  <section class="screen" id="screen-levels" data-page-node-id="UQ1fcK4ObVsRTQOOnMEKAu">
+    <header class="topbar" data-page-node-id="K9bgL8JMVu0cUFiZS3MmQD">
+      <button class="btn btn-icon" data-back="home" data-page-node-id="lwT66jYvJHSsifEaBnVSNH">←</button>
+      <h2 data-page-node-id="CPTgav14d3weCiwSn5Tm7S">选择关卡</h2>
+      <div class="coin-pill" data-page-node-id="TjJy2DrYj0ID0HApxx1ZJU">🪙 <b id="coinsLevels" data-page-node-id="Dg727OQqFlpCgB20Oh2GX4">0</b></div>
+    </header>
+    <div class="levels-body" data-page-node-id="FCoMar2ATHpEjn48SYyVzE">
+      <div class="chapter-tabs" id="chapterTabs" data-page-node-id="oDR33nnZOcloxRwnIoOS1B"></div>
+      <div class="chapter-info" id="chapterInfo" data-page-node-id="xlje5x4xAnJEmeDlxugYVR"></div>
+      <div class="level-grid" id="levelGrid" data-page-node-id="wqef58JfJ1DHC6m7WujHg7"></div>
+    </div>
+  </section>
+
+  <!-- ============================ 单词本 ============================ -->
+  <section class="screen" id="screen-words" data-page-node-id="p81DBpgL4q6pOEi6y1Be1q">
+    <header class="topbar" data-page-node-id="AKb8Asw2Rh4CPFVd7CbjZM">
+      <button class="btn btn-icon" data-back="home" data-page-node-id="2yPKWLHRLHSsNhKTZaIf34">←</button>
+      <h2 data-page-node-id="itoZ7UfIBdE2DYfKOLvfFD">我的单词本</h2>
+      <div class="coin-pill" data-page-node-id="EYaacAtmKK3kx5dlbTgfjY">📖 <b id="wordsCount" data-page-node-id="4HR265JDoCgErbWUBBJg16">0</b> 个</div>
+    </header>
+    <div class="shop-body" data-page-node-id="Q89cGEIvnpC0ldLRo7a3nR">
+      <p class="shop-tip" id="wordsTip" data-page-node-id="KtJeB9VQPWoWSZ0NMgxFhZ">每钓到一个正确的单词，它就会被记到这里。多回来看两眼，单词就记住了 ✨</p>
+      <div class="word-filters" id="wordFilters" data-page-node-id="nGq6y5EWPaBEyj6nSFhy2A"></div>
+      <div class="word-grid" id="wordGrid" data-page-node-id="sOYbukm1VMCKkPXDeE9bGL"></div>
+    </div>
+  </section>
+
+  <!-- ============================ 商店 ============================ -->
+  <section class="screen" id="screen-shop" data-page-node-id="XqA8buliJv1YwyUt8EwJxW">
+    <header class="topbar" data-page-node-id="tQnoOsAOieT7AydF6Cm7pe">
+      <button class="btn btn-icon" data-back="levels" data-page-node-id="7ieukvBYclHJxexNFEDYkA">←</button>
+      <h2 data-page-node-id="fy9MRiXWQSTsgKPPwQlKLm">道具商店</h2>
+      <div class="coin-pill" data-page-node-id="GlTXD6Avu1nFCQXC8eXmzX">🪙 <b id="coinsShop" data-page-node-id="aNYeii3fCPqVEdyNfZ7dnm">0</b></div>
+    </header>
+    <div class="shop-body" data-page-node-id="fpYepIiT0wjW69P3P0OQkS">
+      <p class="shop-tip" data-page-node-id="8Nppdb3f7e5tZJFWH7OcM0">钓到的单词越难，赚到的金币越多。用金币把道具装进背包，钓鱼时随时使用 👇</p>
+      <div class="shop-grid" id="shopGrid" data-page-node-id="3fnozB3se9l61accnOBDoN"></div>
+    </div>
+  </section>
+
+  <!-- ============================ 游戏 ============================ -->
+  <section class="screen screen-game" id="screen-game" data-page-node-id="EhCrLHuLXWBrcrujtEyomO">
+    <header class="hud" data-page-node-id="LRPf6FK8XKv925hD8npdot">
+      <button class="btn btn-icon" id="btnQuit" data-page-node-id="R35PMi5gQ93QYWd6hXuKHD">←</button>
+      <div class="hud-mid" data-page-node-id="QdDEBO2O940Hs4tAqLlOEk">
+        <div class="hud-lives" id="hudLives" data-page-node-id="r20R1LGVU6rFgI8nZBEY54"></div>
+        <div class="hud-level" id="hudLevel" data-page-node-id="g2EgNI3AzopzLBPIaC737O">第 1 关</div>
+      </div>
+      <div class="hud-right" data-page-node-id="sqdFaTrPW5o5xP7i3THSLA">
+        <div class="hud-chip" id="hudScore" data-page-node-id="YZpTJzjlkHCi4rjf0liQ8a">⭐ 0</div>
+        <div class="hud-chip coin" id="hudCoins" data-page-node-id="w1nH77SL0k7MNFKNvmJxqz">🪙 0</div>
+        <div class="hud-chip timer" id="hudTime" data-page-node-id="2KLGhgkfxqI2ElWtU36BVj">⏱ 90</div>
+        <button class="btn btn-icon small" id="btnPause" data-page-node-id="horUyK78tP0He5QSQsZdvP">⏸</button>
+      </div>
+    </header>
+
+    <div class="prompt-bar" id="promptBar" data-page-node-id="BDbxma5tAMYfUn3IZJUJV2"></div>
+
+    <div class="canvas-wrap" id="canvasWrap" data-page-node-id="CcNGhXPdw8CgFdYijpIvx2">
+      <canvas id="gameCanvas" data-page-node-id="FL0ZZA0IRMrMg7Omn2BDEU"></canvas>
+      <div class="hint-chip" id="hintChip" data-page-node-id="Be4FXEMH7GhuNMZlFMHA3Z"></div>
+    </div>
+
+    <div class="prop-bar" id="propBar" data-page-node-id="j4rfukiBVmAmCY5HOXXt5P"></div>
+  </section>
+
+</div>
+
+<!-- ============================ 弹窗 ============================ -->
+<div class="modal-mask" id="modalMask" data-page-node-id="MeTVS4GpjG0FyqhVfqzZ88">
+  <div class="modal" id="modalBox" data-page-node-id="KlJrdBQXE6T3JE1tCSM9PZ">
+    <h3 id="modalTitle" data-page-node-id="nkgxMaXd6jgDemkhyH6kXQ"></h3>
+    <div id="modalBody" data-page-node-id="JR98q8oRheSqFOWF99NQbx"></div>
+    <div class="modal-btns" id="modalBtns" data-page-node-id="hKXKmYCP7XU4ob95I5C9Nt"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" data-page-node-id="zYlpvdfN0W8ox2W5rhGMjG"></div>
+
+<script>
+/* ============================================================
+ * vocab.js — 内置词库（中考 / 四级核心词，150 词，5 个难度等级）
+ * 数据结构：{ w: 单词, zh: 中文释义, ex: 英文例句, exZh: 例句翻译, lv: 等级 1-5 }
+ * 发音由浏览器 speechSynthesis 提供，无需音频文件。
+ * ============================================================ */
+(function (global) {
+  'use strict';
+
+  var VOCAB = [
+    // ========== Level 1 · 基础入门（日常名词 / 动词 / 形容词） ==========
+    { w: 'apple', zh: '苹果', ex: 'I eat an apple every morning.', exZh: '我每天早上吃一个苹果。', lv: 1 },
+    { w: 'book', zh: '书', ex: 'She is reading a book.', exZh: '她正在读一本书。', lv: 1 },
+    { w: 'cat', zh: '猫', ex: 'The cat is sleeping on the sofa.', exZh: '猫正在沙发上睡觉。', lv: 1 },
+    { w: 'dog', zh: '狗', ex: 'My dog likes to run.', exZh: '我的狗喜欢跑步。', lv: 1 },
+    { w: 'sun', zh: '太阳', ex: 'The sun is bright today.', exZh: '今天太阳很明亮。', lv: 1 },
+    { w: 'water', zh: '水', ex: 'Please drink more water.', exZh: '请多喝水。', lv: 1 },
+    { w: 'friend', zh: '朋友', ex: 'He is my best friend.', exZh: '他是我最好的朋友。', lv: 1 },
+    { w: 'school', zh: '学校', ex: 'We go to school by bus.', exZh: '我们坐公交车去上学。', lv: 1 },
+    { w: 'teacher', zh: '老师', ex: 'She is a kind teacher.', exZh: '她是一位友善的老师。', lv: 1 },
+    { w: 'student', zh: '学生', ex: 'I am a middle school student.', exZh: '我是一名中学生。', lv: 1 },
+    { w: 'happy', zh: '快乐的', ex: 'I feel happy today.', exZh: '我今天很开心。', lv: 1 },
+    { w: 'big', zh: '大的', ex: 'That is a big house.', exZh: '那是一座大房子。', lv: 1 },
+    { w: 'small', zh: '小的', ex: 'The cat is small.', exZh: '这只猫很小。', lv: 1 },
+    { w: 'red', zh: '红色的', ex: 'She has a red bag.', exZh: '她有一个红色的包。', lv: 1 },
+    { w: 'blue', zh: '蓝色的', ex: 'The sky is blue.', exZh: '天空是蓝色的。', lv: 1 },
+    { w: 'run', zh: '跑', ex: 'I run in the park every day.', exZh: '我每天在公园跑步。', lv: 1 },
+    { w: 'eat', zh: '吃', ex: 'We eat lunch at noon.', exZh: '我们中午吃午饭。', lv: 1 },
+    { w: 'read', zh: '阅读', ex: 'I like to read stories.', exZh: '我喜欢读故事。', lv: 1 },
+    { w: 'write', zh: '写', ex: 'Please write your name.', exZh: '请写下你的名字。', lv: 1 },
+    { w: 'play', zh: '玩；踢（球）', ex: 'They play football after school.', exZh: '他们放学后踢足球。', lv: 1 },
+    { w: 'music', zh: '音乐', ex: 'I love pop music.', exZh: '我喜欢流行音乐。', lv: 1 },
+    { w: 'flower', zh: '花', ex: 'The flower is beautiful.', exZh: '这朵花很漂亮。', lv: 1 },
+    { w: 'bird', zh: '鸟', ex: 'A bird is singing in the tree.', exZh: '一只鸟在树上唱歌。', lv: 1 },
+    { w: 'fish', zh: '鱼', ex: 'There are many fish in the river.', exZh: '河里有很多鱼。', lv: 1 },
+    { w: 'milk', zh: '牛奶', ex: 'I drink milk before bed.', exZh: '我睡前喝牛奶。', lv: 1 },
+    { w: 'bread', zh: '面包', ex: 'We have bread for breakfast.', exZh: '我们早餐吃面包。', lv: 1 },
+    { w: 'chair', zh: '椅子', ex: 'Sit on the chair, please.', exZh: '请坐在椅子上。', lv: 1 },
+    { w: 'desk', zh: '书桌', ex: 'My books are on the desk.', exZh: '我的书在书桌上。', lv: 1 },
+    { w: 'pen', zh: '钢笔', ex: 'Can I borrow your pen?', exZh: '我能借你的钢笔吗？', lv: 1 },
+    { w: 'bag', zh: '书包；袋子', ex: 'Her bag is very heavy.', exZh: '她的书包很重。', lv: 1 },
+
+    // ========== Level 2 · 日常生活（衣食住行 / 时间 / 天气） ==========
+    { w: 'breakfast', zh: '早餐', ex: 'I have breakfast at seven.', exZh: '我七点吃早餐。', lv: 2 },
+    { w: 'lunch', zh: '午餐', ex: 'We have lunch at school.', exZh: '我们在学校吃午饭。', lv: 2 },
+    { w: 'dinner', zh: '晚餐', ex: 'My family has dinner together.', exZh: '我们家一起吃晚饭。', lv: 2 },
+    { w: 'weather', zh: '天气', ex: 'How is the weather today?', exZh: '今天天气怎么样？', lv: 2 },
+    { w: 'sunny', zh: '晴朗的', ex: 'It is a sunny day.', exZh: '这是一个晴天。', lv: 2 },
+    { w: 'rainy', zh: '下雨的', ex: 'It was rainy yesterday.', exZh: '昨天下雨了。', lv: 2 },
+    { w: 'windy', zh: '有风的', ex: 'It is windy outside.', exZh: '外面风很大。', lv: 2 },
+    { w: 'cloudy', zh: '多云的', ex: 'The sky is cloudy.', exZh: '天空多云。', lv: 2 },
+    { w: 'morning', zh: '早晨', ex: 'I get up early in the morning.', exZh: '我早上起得很早。', lv: 2 },
+    { w: 'evening', zh: '傍晚', ex: 'We watch TV in the evening.', exZh: '我们晚上看电视。', lv: 2 },
+    { w: 'weekend', zh: '周末', ex: 'I play basketball on weekends.', exZh: '我周末打篮球。', lv: 2 },
+    { w: 'holiday', zh: '假期', ex: 'Summer holiday is coming.', exZh: '暑假快到了。', lv: 2 },
+    { w: 'bus', zh: '公交车', ex: 'I take the bus to school.', exZh: '我坐公交车上学。', lv: 2 },
+    { w: 'train', zh: '火车', ex: 'The train is very fast.', exZh: '这列火车很快。', lv: 2 },
+    { w: 'station', zh: '车站', ex: 'We wait at the station.', exZh: '我们在车站等候。', lv: 2 },
+    { w: 'hospital', zh: '医院', ex: 'She works in a hospital.', exZh: '她在医院工作。', lv: 2 },
+    { w: 'shop', zh: '商店', ex: 'I buy food at the shop.', exZh: '我在商店买食物。', lv: 2 },
+    { w: 'park', zh: '公园', ex: 'There is a park near my home.', exZh: '我家附近有个公园。', lv: 2 },
+    { w: 'library', zh: '图书馆', ex: 'I borrow books from the library.', exZh: '我从图书馆借书。', lv: 2 },
+    { w: 'homework', zh: '家庭作业', ex: 'I finish my homework first.', exZh: '我先完成作业。', lv: 2 },
+    { w: 'clothes', zh: '衣服', ex: 'I like your new clothes.', exZh: '我喜欢你的新衣服。', lv: 2 },
+    { w: 'shoes', zh: '鞋', ex: 'My shoes are white.', exZh: '我的鞋是白色的。', lv: 2 },
+    { w: 'schoolbag', zh: '书包', ex: 'My schoolbag is heavy.', exZh: '我的书包很重。', lv: 2 },
+    { w: 'water bottle', zh: '水杯', ex: 'I take my water bottle.', exZh: '我带上我的水杯。', lv: 2 },
+    { w: 'hungry', zh: '饥饿的', ex: 'I am hungry now.', exZh: '我现在饿了。', lv: 2 },
+    { w: 'thirsty', zh: '口渴的', ex: 'Are you thirsty?', exZh: '你口渴吗？', lv: 2 },
+    { w: 'tired', zh: '疲惫的', ex: 'I feel tired after running.', exZh: '跑步后我很累。', lv: 2 },
+    { w: 'excited', zh: '兴奋的', ex: 'The children are excited.', exZh: '孩子们很兴奋。', lv: 2 },
+    { w: 'busy', zh: '忙碌的', ex: 'My mother is busy today.', exZh: '我妈妈今天很忙。', lv: 2 },
+    { w: 'free', zh: '空闲的', ex: 'Are you free this afternoon?', exZh: '你今天下午有空吗？', lv: 2 },
+
+    // ========== Level 3 · 学科知识（学校 / 科学 / 数学） ==========
+    { w: 'science', zh: '科学', ex: 'I like science class.', exZh: '我喜欢科学课。', lv: 3 },
+    { w: 'history', zh: '历史', ex: 'We study Chinese history.', exZh: '我们学习中国历史。', lv: 3 },
+    { w: 'geography', zh: '地理', ex: 'Geography is interesting.', exZh: '地理很有趣。', lv: 3 },
+    { w: 'math', zh: '数学', ex: 'Math is difficult for me.', exZh: '数学对我来说很难。', lv: 3 },
+    { w: 'English', zh: '英语', ex: 'I practice English every day.', exZh: '我每天练习英语。', lv: 3 },
+    { w: 'art', zh: '美术', ex: 'She is good at art.', exZh: '她擅长美术。', lv: 3 },
+    { w: 'music', zh: '音乐', ex: 'We have music class on Friday.', exZh: '我们周五有音乐课。', lv: 3 },
+    { w: 'experiment', zh: '实验', ex: 'We did a science experiment.', exZh: '我们做了一个科学实验。', lv: 3 },
+    { w: 'plant', zh: '植物', ex: 'Plants need water and light.', exZh: '植物需要水和阳光。', lv: 3 },
+    { w: 'animal', zh: '动物', ex: 'I like wild animals.', exZh: '我喜欢野生动物。', lv: 3 },
+    { w: 'earth', zh: '地球', ex: 'The earth goes around the sun.', exZh: '地球绕着太阳转。', lv: 3 },
+    { w: 'moon', zh: '月亮', ex: 'The moon is bright at night.', exZh: '月亮在晚上很亮。', lv: 3 },
+    { w: 'star', zh: '星星', ex: 'I can see many stars.', exZh: '我能看见很多星星。', lv: 3 },
+    { w: 'ocean', zh: '海洋', ex: 'The ocean is very deep.', exZh: '海洋非常深。', lv: 3 },
+    { w: 'forest', zh: '森林', ex: 'There are many trees in the forest.', exZh: '森林里有很多树。', lv: 3 },
+    { w: 'mountain', zh: '山', ex: 'We climbed the mountain.', exZh: '我们爬了那座山。', lv: 3 },
+    { w: 'river', zh: '河流', ex: 'The river is long.', exZh: '这条河很长。', lv: 3 },
+    { w: 'answer', zh: '答案', ex: 'I know the answer.', exZh: '我知道答案。', lv: 3 },
+    { w: 'question', zh: '问题', ex: 'May I ask a question?', exZh: '我可以问个问题吗？', lv: 3 },
+    { w: 'problem', zh: '难题', ex: 'This is a difficult problem.', exZh: '这是一道难题。', lv: 3 },
+    { w: 'lesson', zh: '课程', ex: 'The lesson starts at eight.', exZh: '课程八点开始。', lv: 3 },
+    { w: 'classroom', zh: '教室', ex: 'Our classroom is clean.', exZh: '我们的教室很干净。', lv: 3 },
+    { w: 'blackboard', zh: '黑板', ex: 'Look at the blackboard.', exZh: '看黑板。', lv: 3 },
+    { w: 'notebook', zh: '笔记本', ex: 'I write in my notebook.', exZh: '我在笔记本上写字。', lv: 3 },
+    { w: 'dictionary', zh: '字典', ex: 'Use a dictionary to find the word.', exZh: '用字典查这个单词。', lv: 3 },
+    { w: 'knowledge', zh: '知识', ex: 'Knowledge is power.', exZh: '知识就是力量。', lv: 3 },
+    { w: 'learn', zh: '学习', ex: 'I want to learn English well.', exZh: '我想学好英语。', lv: 3 },
+    { w: 'study', zh: '学习；研究', ex: 'She studies very hard.', exZh: '她学习很努力。', lv: 3 },
+    { w: 'practice', zh: '练习', ex: 'Practice makes perfect.', exZh: '熟能生巧。', lv: 3 },
+    { w: 'remember', zh: '记住', ex: 'I cannot remember his name.', exZh: '我记不住他的名字。', lv: 3 },
+
+    // ========== Level 4 · 抽象词汇（情感 / 品质 / 行为） ==========
+    { w: 'important', zh: '重要的', ex: 'This is very important.', exZh: '这非常重要。', lv: 4 },
+    { w: 'difficult', zh: '困难的', ex: 'The test was difficult.', exZh: '这次考试很难。', lv: 4 },
+    { w: 'easy', zh: '容易的', ex: 'This question is easy.', exZh: '这道题很容易。', lv: 4 },
+    { w: 'beautiful', zh: '美丽的', ex: 'What a beautiful place!', exZh: '多美的地方啊！', lv: 4 },
+    { w: 'wonderful', zh: '精彩的', ex: 'We had a wonderful time.', exZh: '我们玩得很开心。', lv: 4 },
+    { w: 'terrible', zh: '糟糕的', ex: 'The weather was terrible.', exZh: '天气很糟糕。', lv: 4 },
+    { w: 'brave', zh: '勇敢的', ex: 'He is a brave boy.', exZh: '他是个勇敢的男孩。', lv: 4 },
+    { w: 'honest', zh: '诚实的', ex: 'She is an honest girl.', exZh: '她是个诚实的女孩。', lv: 4 },
+    { w: 'kind', zh: '善良的', ex: 'My teacher is very kind.', exZh: '我的老师很善良。', lv: 4 },
+    { w: 'friendly', zh: '友好的', ex: 'He is friendly to everyone.', exZh: '他对每个人都很友好。', lv: 4 },
+    { w: 'nervous', zh: '紧张的', ex: 'I feel nervous before exams.', exZh: '考试前我很紧张。', lv: 4 },
+    { w: 'confident', zh: '自信的', ex: 'She looks confident.', exZh: '她看起来很自信。', lv: 4 },
+    { w: 'proud', zh: '自豪的', ex: 'I am proud of you.', exZh: '我为你感到骄傲。', lv: 4 },
+    { w: 'curious', zh: '好奇的', ex: 'Children are curious.', exZh: '孩子们很好奇。', lv: 4 },
+    { w: 'patient', zh: '有耐心的', ex: 'Please be patient.', exZh: '请耐心一点。', lv: 4 },
+    { w: 'decide', zh: '决定', ex: 'I decided to study harder.', exZh: '我决定更努力学习。', lv: 4 },
+    { w: 'believe', zh: '相信', ex: 'I believe in you.', exZh: '我相信你。', lv: 4 },
+    { w: 'understand', zh: '理解', ex: 'Do you understand?', exZh: '你明白吗？', lv: 4 },
+    { w: 'explain', zh: '解释', ex: 'Can you explain this?', exZh: '你能解释一下吗？', lv: 4 },
+    { w: 'describe', zh: '描述', ex: 'Describe your best friend.', exZh: '描述一下你最好的朋友。', lv: 4 },
+    { w: 'compare', zh: '比较', ex: 'Compare these two pictures.', exZh: '比较这两张图片。', lv: 4 },
+    { w: 'choose', zh: '选择', ex: 'Choose the right answer.', exZh: '选择正确答案。', lv: 4 },
+    { w: 'improve', zh: '改进', ex: 'I want to improve my English.', exZh: '我想提高我的英语。', lv: 4 },
+    { w: 'succeed', zh: '成功', ex: 'Work hard and you will succeed.', exZh: '努力就会成功。', lv: 4 },
+    { w: 'effort', zh: '努力', ex: 'Your effort will pay off.', exZh: '你的努力会有回报。', lv: 4 },
+    { w: 'dream', zh: '梦想', ex: 'Never give up your dream.', exZh: '永远不要放弃梦想。', lv: 4 },
+    { w: 'future', zh: '未来', ex: 'The future is bright.', exZh: '未来是光明的。', lv: 4 },
+    { w: 'success', zh: '成功', ex: 'Success needs hard work.', exZh: '成功需要努力。', lv: 4 },
+    { w: 'mistake', zh: '错误', ex: 'Everyone makes mistakes.', exZh: '每个人都会犯错。', lv: 4 },
+    { w: 'chance', zh: '机会', ex: 'Give me a chance.', exZh: '给我一个机会。', lv: 4 },
+
+    // ========== Level 5 · 进阶表达（短语 / 抽象概念 / 高频词） ==========
+    { w: 'environment', zh: '环境', ex: 'We should protect the environment.', exZh: '我们应该保护环境。', lv: 5 },
+    { w: 'technology', zh: '技术', ex: 'Technology changes our life.', exZh: '科技改变我们的生活。', lv: 5 },
+    { w: 'information', zh: '信息', ex: 'I need more information.', exZh: '我需要更多信息。', lv: 5 },
+    { w: 'communication', zh: '交流', ex: 'Communication is important.', exZh: '交流很重要。', lv: 5 },
+    { w: 'community', zh: '社区', ex: 'We live in a friendly community.', exZh: '我们住在一个友好的社区。', lv: 5 },
+    { w: 'culture', zh: '文化', ex: 'I love Chinese culture.', exZh: '我热爱中国文化。', lv: 5 },
+    { w: 'tradition', zh: '传统', ex: 'This is a old tradition.', exZh: '这是一个古老的传统。', lv: 5 },
+    { w: 'develop', zh: '发展', ex: 'The city is developing fast.', exZh: '这座城市发展很快。', lv: 5 },
+    { w: 'create', zh: '创造', ex: 'We create things with AI.', exZh: '我们用 AI 创造东西。', lv: 5 },
+    { w: 'discover', zh: '发现', ex: 'Scientists discover new things.', exZh: '科学家发现新事物。', lv: 5 },
+    { w: 'influence', zh: '影响', ex: 'Books influence our life.', exZh: '书籍影响我们的生活。', lv: 5 },
+    { w: 'provide', zh: '提供', ex: 'The school provides books.', exZh: '学校提供书籍。', lv: 5 },
+    { w: 'protect', zh: '保护', ex: 'We must protect animals.', exZh: '我们必须保护动物。', lv: 5 },
+    { w: 'realize', zh: '意识到', ex: 'I realized my mistake.', exZh: '我意识到了我的错误。', lv: 5 },
+    { w: 'consider', zh: '考虑', ex: 'Consider before you decide.', exZh: '决定之前先考虑。', lv: 5 },
+    { w: 'suggest', zh: '建议', ex: 'I suggest reading more.', exZh: '我建议多读书。', lv: 5 },
+    { w: 'achieve', zh: '实现', ex: 'You can achieve your goal.', exZh: '你能实现目标。', lv: 5 },
+    { w: 'attention', zh: '注意力', ex: 'Pay attention in class.', exZh: '上课要专心。', lv: 5 },
+    { w: 'confidence', zh: '信心', ex: 'She has confidence.', exZh: '她很有信心。', lv: 5 },
+    { w: 'courage', zh: '勇气', ex: 'It takes courage to try.', exZh: '尝试需要勇气。', lv: 5 },
+    { w: 'patience', zh: '耐心', ex: 'Learning needs patience.', exZh: '学习需要耐心。', lv: 5 },
+    { w: 'responsibility', zh: '责任', ex: 'This is my responsibility.', exZh: '这是我的责任。', lv: 5 },
+    { w: 'freedom', zh: '自由', ex: 'We love freedom.', exZh: '我们热爱自由。', lv: 5 },
+    { w: 'equality', zh: '平等', ex: 'All people want equality.', exZh: '所有人都想要平等。', lv: 5 },
+    { w: 'development', zh: '发展', ex: 'The development of AI is fast.', exZh: 'AI 的发展很快。', lv: 5 },
+    { w: 'solution', zh: '解决方案', ex: 'We found a solution.', exZh: '我们找到了解决方案。', lv: 5 },
+    { w: 'method', zh: '方法', ex: 'This method works well.', exZh: '这个方法很有效。', lv: 5 },
+    { w: 'result', zh: '结果', ex: 'The result is surprising.', exZh: '结果令人惊讶。', lv: 5 },
+    { w: 'purpose', zh: '目的', ex: 'What is the purpose?', exZh: '目的是什么？', lv: 5 },
+    { w: 'advantage', zh: '优势', ex: 'This is an advantage.', exZh: '这是一个优势。', lv: 5 }
+  ];
+
+  global.Vocab = {
+    all: VOCAB,
+    byLevel: function (lv) {
+      return VOCAB.filter(function (v) { return v.lv === lv; });
+    },
+    byWord: function (w) {
+      return VOCAB.find(function (v) { return v.w === w; });
+    },
+    levels: [1, 2, 3, 4, 5]
+  };
+})(window);
+
+</script>
+<script>
+/* ============================================================
+ * themes.js — 五个难度等级的场景配置 + 本地难度自适应算法
+ * 每个等级：名称、主题描述、配色、鱼群参数、题库来源
+ * ============================================================ */
+(function (global) {
+  'use strict';
+
+  var LEVELS = [
+    {
+      id: 1,
+      name: '浅滩初探',
+      subtitle: '基础词汇 · 动物与日常',
+      desc: '阳光浅滩，鱼群悠闲。从最简单的日常词开始。',
+      emoji: '🏖️',
+      sky: ['#a8e6ff', '#d9f4ff'],
+      sea: ['#4fc3f7', '#0288d1'],
+      fishColors: ['#ff7043', '#ffca28', '#66bb6a', '#ab47bc', '#29b6f6'],
+      targetCount: 4,
+      distractorCount: 3,
+      speed: 0.45,
+      timeLimit: 90,
+      passScore: 5,
+      starThresholds: [5, 9, 13],
+      vocabLevels: [1]
+    },
+    {
+      id: 2,
+      name: '珊瑚花园',
+      subtitle: '生活词汇 · 衣食住行',
+      desc: '五彩珊瑚间，注意分辨相似单词。',
+      emoji: '🪸',
+      sky: ['#b2ebf2', '#e0f7fa'],
+      sea: ['#26c6da', '#00838f'],
+      fishColors: ['#ff8a65', '#ffd54f', '#4dd0e1', '#f06292', '#9575cd'],
+      targetCount: 5,
+      distractorCount: 4,
+      speed: 0.6,
+      timeLimit: 90,
+      passScore: 6,
+      starThresholds: [6, 11, 16],
+      vocabLevels: [1, 2]
+    },
+    {
+      id: 3,
+      name: '深海秘境',
+      subtitle: '学科词汇 · 科学自然',
+      desc: ' deeper 越深，鱼越快，词也越难。',
+      emoji: '🌊',
+      sky: ['#90caf9', '#bbdefb'],
+      sea: ['#1976d2', '#0d47a1'],
+      fishColors: ['#ef5350', '#ffa726', '#26a69a', '#7e57c2', '#42a5f5'],
+      targetCount: 6,
+      distractorCount: 5,
+      speed: 0.8,
+      timeLimit: 90,
+      passScore: 7,
+      starThresholds: [7, 13, 19],
+      vocabLevels: [2, 3]
+    },
+    {
+      id: 4,
+      name: '暗流涌动',
+      subtitle: '抽象词汇 · 情感品质',
+      desc: '暗流让鱼群交错游动，看准了再下竿。',
+      emoji: '🌀',
+      sky: ['#7e9cbf', '#a9c4e0'],
+      sea: ['#37474f', '#1a237e'],
+      fishColors: ['#e53935', '#fb8c00', '#8e24aa', '#1e88e5', '#00acc1'],
+      targetCount: 7,
+      distractorCount: 6,
+      speed: 1.05,
+      timeLimit: 90,
+      passScore: 8,
+      starThresholds: [8, 15, 22],
+      vocabLevels: [3, 4]
+    },
+    {
+      id: 5,
+      name: '深渊宝藏',
+      subtitle: '进阶表达 · 高频核心词',
+      desc: '最终挑战： fastest 鱼群，最难的词汇。',
+      emoji: '👑',
+      sky: ['#4a148c', '#7b1fa2'],
+      sea: ['#1a0b3d', '#0d0221'],
+      fishColors: ['#ff1744', '#ff9100', '#00e676', '#d500f9', '#2979ff'],
+      targetCount: 8,
+      distractorCount: 7,
+      speed: 1.35,
+      timeLimit: 90,
+      passScore: 10,
+      starThresholds: [10, 18, 26],
+      vocabLevels: [4, 5]
+    }
+  ];
+
+  /* 本地难度自适应：根据最近正确率微调鱼速与干扰项数量 */
+  function adaptiveParams(levelIndex, accuracy) {
+    var base = LEVELS[levelIndex];
+    var speedFactor = 1;
+    var distractorDelta = 0;
+    if (accuracy >= 0.85) {
+      speedFactor = 1.2;
+      distractorDelta = 1;
+    } else if (accuracy >= 0.6) {
+      speedFactor = 1.0;
+    } else if (accuracy >= 0.4) {
+      speedFactor = 0.85;
+      distractorDelta = -1;
+    } else {
+      speedFactor = 0.7;
+      distractorDelta = -2;
+    }
+    return {
+      speed: +(base.speed * speedFactor).toFixed(2),
+      distractorCount: Math.max(1, base.distractorCount + distractorDelta),
+      targetCount: base.targetCount
+    };
+  }
+
+  global.Themes = {
+    levels: LEVELS,
+    get: function (id) {
+      return LEVELS.find(function (l) { return l.id === id; }) || LEVELS[0];
+    },
+    adaptiveParams: adaptiveParams,
+    calcStars: function (levelIndex, correctCount) {
+      var t = LEVELS[levelIndex].starThresholds;
+      if (correctCount >= t[2]) return 3;
+      if (correctCount >= t[1]) return 2;
+      if (correctCount >= t[0]) return 1;
+      return 0;
+    }
+  };
+})(window);
+
+</script>
+<script>
+/* ============================================================
+ * shop.js — 道具商店系统
+ * 道具：提示高亮 / 时间冻结 / 护盾 / 双倍金币
+ * 金币与背包存于 localStorage。
+ * ============================================================ */
+(function (global) {
+  'use strict';
+
+  var STORAGE_KEY = 'wordfishing_shop_v1';
+
+  var ITEMS = [
+    {
+      id: 'hint',
+      name: '提示高亮',
+      emoji: '💡',
+      price: 30,
+      desc: '高亮显示正确答案的鱼 3 秒',
+      detail: '使用后，当前题目中正确的那条鱼会发出金色光晕，持续 3 秒。'
+    },
+    {
+      id: 'freeze',
+      name: '时间冻结',
+      emoji: '❄️',
+      price: 50,
+      desc: '冻结倒计时 10 秒',
+      detail: '使用后，本关倒计时暂停 10 秒，给你更多思考时间。'
+    },
+    {
+      id: 'shield',
+      name: '护盾',
+      emoji: '🛡️',
+      price: 70,
+      desc: '抵挡一次钓错的伤害',
+      detail: '钓错时自动消耗护盾，不扣生命。持续到本关结束。'
+    },
+    {
+      id: 'double',
+      name: '双倍金币',
+      emoji: '💰',
+      price: 90,
+      desc: '本关金币收益翻倍',
+      detail: '使用后，本关答对获得的金币翻倍。'
+    }
+  ];
+
+  var defaults = {
+    coins: 0,
+    inventory: { hint: 0, freeze: 0, shield: 0, double: 0 }
+  };
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return JSON.parse(JSON.stringify(defaults));
+      var data = JSON.parse(raw);
+      data.coins = typeof data.coins === 'number' ? data.coins : 0;
+      data.inventory = data.inventory || {};
+      ITEMS.forEach(function (it) {
+        if (typeof data.inventory[it.id] !== 'number') data.inventory[it.id] = 0;
+      });
+      return data;
+    } catch (e) {
+      return JSON.parse(JSON.stringify(defaults));
+    }
+  }
+
+  function save(data) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
+  }
+
+  var state = load();
+
+  var Shop = {
+    items: ITEMS,
+    getCoins: function () { return state.coins; },
+    addCoins: function (n) { state.coins += n; save(state); },
+    setCoins: function (n) { state.coins = n; save(state); },
+    getInventory: function () { return state.inventory; },
+    getItem: function (id) {
+      return ITEMS.find(function (it) { return it.id === id; });
+    },
+    buy: function (id) {
+      var item = this.getItem(id);
+      if (!item) return { ok: false, msg: '道具不存在' };
+      if (state.coins < item.price) return { ok: false, msg: '金币不足' };
+      state.coins -= item.price;
+      state.inventory[id] = (state.inventory[id] || 0) + 1;
+      save(state);
+      return { ok: true, msg: '购买成功：' + item.name };
+    },
+    use: function (id) {
+      if (!state.inventory[id] || state.inventory[id] <= 0) return { ok: false, msg: '背包里没有这个道具' };
+      state.inventory[id]--;
+      save(state);
+      return { ok: true, msg: '使用了 ' + this.getItem(id).name };
+    },
+    has: function (id) { return (state.inventory[id] || 0) > 0; },
+    // 调试 / 重置
+    reset: function () { state = JSON.parse(JSON.stringify(defaults)); save(state); }
+  };
+
+  global.Shop = Shop;
+})(window);
+
+</script>
+<script>
+/* ============================================================
+ * game.js — Canvas 钓鱼游戏核心
+ * 关键修复：
+ *  bug1 鱼重叠命中判定 → 按 zIndex 从高到低取最上层目标（见 detectFish）
+ *  bug2 单词无读音     → speak() 用 speechSynthesis 朗读（见 speak）
+ * 另含：蓄力甩竿、本地难度自适应、道具效果、Web Audio 合成音效。
+ * ============================================================ */
+(function (global) {
+  'use strict';
+
+  var canvas = null, ctx = null;
+  var W = 0, H = 0, dpr = 1;
+  var rafId = null, lastTs = 0, uiTick = 0;
+  var S = null;                 // 当前游戏状态
+  var cb = {};                  // 回调集合
+  var audioCtx = null;
+  var charging = false, chargeStart = 0;
+  var aim = { x: 0, y: 0 };
+
+  /* ---------------- 工具 ---------------- */
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+  function dist(x1, y1, x2, y2) { return Math.hypot(x2 - x1, y2 - y1); }
+
+  function shuffle(a) {
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /* ---------------- 音效（Web Audio 合成，无素材） ---------------- */
+  function ensureAudio() {
+    if (!audioCtx) {
+      var AC = global.AudioContext || global.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  }
+
+  function tone(freq, dur, type, vol) {
+    if (!audioCtx) return;
+    var osc = audioCtx.createOscillator();
+    var gain = audioCtx.createGain();
+    osc.type = type || 'sine';
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    gain.gain.setValueAtTime(vol || 0.12, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  }
+
+  function sfxCorrect() {
+    tone(784, 0.12, 'sine', 0.13);
+    setTimeout(function () { tone(1047, 0.18, 'sine', 0.12); }, 110);
+    setTimeout(function () { tone(1319, 0.22, 'sine', 0.1); }, 220);
+  }
+  function sfxWrong() { tone(180, 0.35, 'sawtooth', 0.14); }
+  function sfxCast() { tone(420, 0.1, 'triangle', 0.08); }
+  function sfxBuy() { tone(660, 0.08, 'square', 0.08); setTimeout(function () { tone(990, 0.12, 'square', 0.07); }, 80); }
+
+  /* ---------------- bug2 修复：TTS 发音 ---------------- */
+  function speak(word) {
+    if (!global.speechSynthesis) {
+      cb.onToast && cb.onToast('当前浏览器不支持语音朗读');
+      return false;
+    }
+    try {
+      global.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(word);
+      u.lang = 'en-US';
+      u.rate = 0.82;
+      u.pitch = 1.05;
+      u.volume = 1;
+      global.speechSynthesis.speak(u);
+      return true;
+    } catch (e) {
+      cb.onToast && cb.onToast('语音朗读失败：' + e.message);
+      return false;
+    }
+  }
+
+  /* ---------------- 画布尺寸 ---------------- */
+  function resize() {
+    if (!canvas) return;
+    var rect = canvas.getBoundingClientRect();
+    W = Math.max(320, rect.width);
+    H = Math.max(360, rect.height);
+    dpr = global.devicePixelRatio || 1;
+    canvas.width = Math.round(W * dpr);
+    canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  /* ---------------- 鱼群 ---------------- */
+  function makeFish(word, isTarget, theme) {
+    return {
+      word: word,
+      isTarget: !!isTarget,
+      x: 0, y: 0,
+      vx: (Math.random() < 0.5 ? -1 : 1) * rand(0.6, 1.2),
+      vy: rand(-0.25, 0.25),
+      r: rand(24, 32),
+      color: pick(theme.fishColors),
+      zIndex: 0,
+      phase: rand(0, Math.PI * 2),
+      caught: false,
+      wiggle: rand(0, Math.PI * 2)
+    };
+  }
+
+  function spawnQuestion() {
+    if (!S) return;
+    var lv = S.theme;
+    var pool = [];
+    lv.vocabLevels.forEach(function (n) {
+      pool = pool.concat(global.Vocab.byLevel(n));
+    });
+    var correct = pick(pool);
+    var guard = 0;
+    while (S.lastWord && correct.w === S.lastWord && pool.length > 1 && guard++ < 20) {
+      correct = pick(pool);
+    }
+    S.lastWord = correct.w;
+    S.current = correct;
+
+    var fishCount = Math.min(9, S.params.targetCount + Math.max(0, S.params.distractorCount - 2));
+    var fishes = [];
+    fishes.push(makeFish(correct.w, true, lv));
+    var used = { correct: true };
+    for (var i = 1; i < fishCount; i++) {
+      var d = pick(pool);
+      var key = d.w;
+      if (key === correct.w && pool.length > 1) {
+        var alt = pool.filter(function (v) { return v.w !== correct.w; });
+        d = pick(alt);
+        key = d.w;
+      }
+      fishes.push(makeFish(d.w, false, lv));
+    }
+    shuffle(fishes);
+
+    var rows = Math.max(2, Math.ceil(fishCount / 3));
+    fishes.forEach(function (f, i) {
+      var col = i % 3;
+      var row = Math.floor(i / 3);
+      f.x = W * (0.18 + col * 0.32) + rand(-20, 20);
+      f.y = H * (0.55 + (row / rows) * 0.3) + rand(-12, 12);
+      f.zIndex = f.y;
+      f.vx = (Math.random() < 0.5 ? -1 : 1) * rand(0.5, 1.1) * S.params.speed;
+      f.vy = rand(-0.2, 0.2) * S.params.speed;
+    });
+    S.fishes = fishes;
+
+    cb.onQuestion && cb.onQuestion(correct.zh, correct.w);
+    // 自动朗读中文提示对应的英文单词
+    if (S.autoSpeak) speak(correct.w);
+  }
+
+  /* ---------------- 命中判定（bug1 修复核心） ----------------
+   * 原来：遍历鱼群取第一个碰撞的鱼 → 两条鱼重叠时会钓到"下面那条"。
+   * 现在：按 zIndex（=绘制顺序，y 越大越靠前）从高到低遍历，
+   *       取第一个碰撞的鱼，即玩家视觉上"最上面、最想钓"的那条。
+   */
+  function detectFish(x, y) {
+    if (!S || !S.fishes) return null;
+    var sorted = S.fishes.slice().sort(function (a, b) { return b.zIndex - a.zIndex; });
+    for (var i = 0; i < sorted.length; i++) {
+      var f = sorted[i];
+      if (f.caught) continue;
+      if (dist(f.x, f.y, x, y) <= f.r + 14) return f;
+    }
+    return null;
+  }
+
+  /* ---------------- 结算一次钓取 ---------------- */
+  function resolveCatch(fish) {
+    if (!S || S.finished) return;
+    S.answered++;
+    if (fish.isTarget) {
+      S.correct++;
+      S.combo++;
+      S.maxCombo = Math.max(S.maxCombo, S.combo);
+      var coin = 10 + Math.min(S.combo - 1, 5) * 2;
+      if (S.effect.double) coin *= 2;
+      S.coinsEarned += coin;
+      global.Shop.addCoins(coin);
+      S.score += 100 + S.combo * 10;
+      sfxCorrect();
+      speak(fish.word);
+      cb.onWordCaught && cb.onWordCaught(fish.word);
+      cb.onToast && cb.onToast('答对！+' + coin + ' 金币  🎯');
+    } else {
+      S.combo = 0;
+      if (S.effect.shield) {
+        S.effect.shield = false;
+        cb.onToast && cb.onToast('护盾抵挡了一次失误！');
+        tone(520, 0.18, 'triangle', 0.12);
+      } else {
+        S.lives--;
+        sfxWrong();
+        cb.onToast && cb.onToast('钓错了！剩余生命 ' + S.lives);
+      }
+    }
+    emitUpdate();
+    if (S.lives <= 0 || S.timeLeft <= 0) {
+      finish();
+    } else {
+      S.transition = 0.45;
+    }
+  }
+
+  /* ---------------- 鱼钩 ---------------- */
+  function launchHook(x, y, power) {
+    if (!S || S.finished || S.hook.state !== 'idle') return;
+    sfxCast();
+    S.hook.state = 'flying';
+    S.hook.x = W / 2;
+    S.hook.y = H - 6;
+    S.hook.tx = clamp(x, 20, W - 20);
+    S.hook.ty = clamp(y, 20, H - 20);
+    S.hook.power = power;
+    S.hook.caught = null;
+  }
+
+  function updateHook(dt) {
+    var h = S.hook;
+    if (h.state === 'flying') {
+      var dx = h.tx - h.x, dy = h.ty - h.y;
+      var d = Math.hypot(dx, dy);
+      var step = (7 + h.power * 0.16) * dt / 16;
+      if (d <= step) {
+        h.x = h.tx; h.y = h.ty;
+        var f = detectFish(h.x, h.y);
+        if (f) { h.caught = f; f.caught = true; }
+        h.state = 'retracting';
+      } else {
+        h.x += dx / d * step;
+        h.y += dy / d * step;
+        var hit = detectFish(h.x, h.y);
+        if (hit) { h.caught = hit; hit.caught = true; h.state = 'retracting'; }
+      }
+    } else if (h.state === 'retracting') {
+      if (h.caught) { h.caught.x = h.x; h.caught.y = h.y; }
+      var rx = W / 2 - h.x, ry = (H - 6) - h.y;
+      var rd = Math.hypot(rx, ry);
+      var rstep = (10 + (100 - h.power) * 0.04) * dt / 16;
+      if (rd <= rstep) {
+        h.state = 'idle';
+        h.x = W / 2; h.y = H - 6;
+        if (h.caught) {
+          var caught = h.caught;
+          h.caught = null;
+          resolveCatch(caught);
+        }
+      } else {
+        h.x += rx / rd * rstep;
+        h.y += ry / rd * rstep;
+      }
+    }
+  }
+
+  /* ---------------- 绘制 ---------------- */
+  function drawBackground() {
+    var lv = S.theme;
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, lv.sky[0]);
+    g.addColorStop(0.38, lv.sky[1]);
+    g.addColorStop(0.38, lv.sea[0]);
+    g.addColorStop(1, lv.sea[1]);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+
+    // 水面波纹
+    ctx.strokeStyle = 'rgba(255,255,255,0.35)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    for (var x = 0; x <= W; x += 8) {
+      var y = H * 0.38 + Math.sin(x / 30 + performance.now() / 600) * 4;
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+
+    // 气泡
+    ctx.fillStyle = 'rgba(255,255,255,0.18)';
+    for (var i = 0; i < 14; i++) {
+      var bx = (i * 97 + performance.now() * 0.02 * (i % 3 + 1)) % W;
+      var by = H - ((performance.now() * 0.03 * (i % 4 + 1) + i * 63) % (H * 0.6));
+      ctx.beginPath();
+      ctx.arc(bx, by, 2 + (i % 3), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  function drawFish(f, now) {
+    if (f.caught) return;
+    var dir = f.vx >= 0 ? 1 : -1;
+    var bob = Math.sin(now / 400 + f.phase) * 3;
+    var r = f.r;
+    var hinted = S.effect.hintUntil > now && f.isTarget;
+
+    ctx.save();
+    ctx.translate(f.x, f.y + bob);
+    ctx.scale(dir, 1);
+
+    if (hinted) {
+      ctx.shadowColor = '#FFD700';
+      ctx.shadowBlur = 22;
+    }
+
+    // 尾巴
+    ctx.fillStyle = f.color;
+    ctx.beginPath();
+    ctx.moveTo(-r * 0.85, 0);
+    ctx.lineTo(-r * 1.5, -r * 0.6 + Math.sin(now / 150 + f.wiggle) * 4);
+    ctx.lineTo(-r * 1.5, r * 0.6 + Math.sin(now / 150 + f.wiggle) * 4);
+    ctx.closePath();
+    ctx.fill();
+
+    // 身体
+    ctx.beginPath();
+    ctx.ellipse(0, 0, r, r * 0.68, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.shadowBlur = 0;
+    // 高光
+    ctx.fillStyle = 'rgba(255,255,255,0.25)';
+    ctx.beginPath();
+    ctx.ellipse(-r * 0.25, -r * 0.25, r * 0.35, r * 0.18, -0.3, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 眼睛
+    ctx.fillStyle = '#fff';
+    ctx.beginPath(); ctx.arc(r * 0.45, -r * 0.12, r * 0.16, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = '#222';
+    ctx.beginPath(); ctx.arc(r * 0.49, -r * 0.12, r * 0.08, 0, Math.PI * 2); ctx.fill();
+
+    ctx.restore();
+
+    // 单词标签（不随鱼翻转）
+    ctx.save();
+    ctx.translate(f.x, f.y + bob);
+    ctx.font = 'bold ' + Math.max(12, Math.round(r * 0.52)) + 'px system-ui, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    var label = f.word.length > 9 ? f.word.slice(0, 8) + '…' : f.word;
+    var tw = ctx.measureText(label).width;
+    ctx.fillStyle = 'rgba(0,0,0,0.55)';
+    ctx.beginPath();
+    ctx.roundRect ? ctx.roundRect(-tw / 2 - 6, -11, tw + 12, 22, 8) : ctx.rect(-tw / 2 - 6, -11, tw + 12, 22);
+    ctx.fill();
+    ctx.fillStyle = hinted ? '#FFD700' : '#fff';
+    ctx.fillText(label, 0, 1);
+    ctx.restore();
+  }
+
+  function drawHook() {
+    var h = S.hook;
+    if (h.state === 'idle') return;
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(W / 2, H - 6);
+    ctx.lineTo(h.x, h.y);
+    ctx.stroke();
+    ctx.fillStyle = '#ffd54f';
+    ctx.beginPath();
+    ctx.arc(h.x, h.y, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#8d6e00';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(h.x, h.y, 7, -Math.PI * 0.85, Math.PI * 0.15);
+    ctx.stroke();
+  }
+
+  function drawCharge() {
+    if (!charging) return;
+    var power = Math.min(100, (performance.now() - chargeStart) / 12);
+    ctx.save();
+    ctx.translate(aim.x, aim.y);
+    ctx.strokeStyle = 'rgba(255,255,255,0.9)';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(0, 0, 26, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = power > 80 ? '#ff5252' : '#ffd54f';
+    ctx.lineWidth = 5;
+    ctx.beginPath();
+    ctx.arc(0, 0, 26, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * power / 100);
+    ctx.stroke();
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 13px system-ui';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(Math.round(power) + '%', 0, 1);
+    ctx.restore();
+  }
+
+  function render(now) {
+    drawBackground();
+    if (!S) return;
+    var sorted = S.fishes.slice().sort(function (a, b) { return a.zIndex - b.zIndex; });
+    sorted.forEach(function (f) { drawFish(f, now); });
+    drawHook();
+    drawCharge();
+  }
+
+  /* ---------------- 主循环 ---------------- */
+  function loop(ts) {
+    if (!S || S.paused || S.finished) { rafId = null; return; }
+    var dt = Math.min(50, ts - lastTs || 16);
+    lastTs = ts;
+    var now = performance.now();
+
+    if (S.transition > 0) {
+      S.transition -= dt / 1000;
+      if (S.transition <= 0) spawnQuestion();
+    }
+
+    if (now >= S.effect.freezeUntil) {
+      S.timeLeft -= dt / 1000;
+      if (S.timeLeft <= 0) { S.timeLeft = 0; finish(); }
+    }
+
+    var speed = S.params.speed;
+    S.fishes.forEach(function (f) {
+      if (f.caught) return;
+      f.x += f.vx * speed * dt / 16;
+      f.y += f.vy * speed * dt / 16 + Math.sin(now / 300 + f.phase) * 0.25;
+      if (f.x < f.r + 6) { f.x = f.r + 6; f.vx = Math.abs(f.vx); }
+      if (f.x > W - f.r - 6) { f.x = W - f.r - 6; f.vx = -Math.abs(f.vx); }
+      if (f.y < H * 0.42) { f.y = H * 0.42; f.vy = Math.abs(f.vy); }
+      if (f.y > H - f.r - 20) { f.y = H - f.r - 20; f.vy = -Math.abs(f.vy); }
+      f.zIndex = f.y;
+    });
+
+    updateHook(dt);
+    render(now);
+
+    uiTick += dt;
+    if (uiTick > 200) { uiTick = 0; emitUpdate(); }
+
+    if (!S.finished) rafId = requestAnimationFrame(loop);
+  }
+
+  function emitUpdate() {
+    if (!S) return;
+    cb.onUpdate && cb.onUpdate({
+      lives: S.lives,
+      time: Math.ceil(S.timeLeft),
+      score: S.score,
+      coins: global.Shop.getCoins(),
+      coinsEarned: S.coinsEarned,
+      combo: S.combo,
+      correct: S.correct,
+      answered: S.answered,
+      level: S.theme.id
+    });
+  }
+
+  function finish() {
+    if (!S || S.finished) return;
+    S.finished = true;
+    if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+    var stars = global.Themes.calcStars(S.levelIndex, S.correct);
+    var passed = S.correct >= S.theme.passScore;
+    cb.onFinish && cb.onFinish({
+      levelId: S.theme.id,
+      levelIndex: S.levelIndex,
+      stars: stars,
+      passed: passed,
+      correct: S.correct,
+      answered: S.answered,
+      score: S.score,
+      coinsEarned: S.coinsEarned,
+      maxCombo: S.maxCombo,
+      timeUp: S.timeLeft <= 0
+    });
+  }
+
+  /* ---------------- 对外 API ---------------- */
+  var Game = {
+    init: function (el, callbacks) {
+      canvas = el;
+      ctx = canvas.getContext('2d');
+      cb = callbacks || {};
+      resize();
+
+      canvas.addEventListener('pointerdown', function (e) {
+        ensureAudio();
+        if (!S || S.paused || S.finished || S.hook.state !== 'idle') return;
+        var rect = canvas.getBoundingClientRect();
+        aim.x = e.clientX - rect.left;
+        aim.y = e.clientY - rect.top;
+        charging = true;
+        chargeStart = performance.now();
+        canvas.setPointerCapture && canvas.setPointerCapture(e.pointerId);
+      });
+      canvas.addEventListener('pointermove', function (e) {
+        if (!charging) return;
+        var rect = canvas.getBoundingClientRect();
+        aim.x = e.clientX - rect.left;
+        aim.y = e.clientY - rect.top;
+      });
+      canvas.addEventListener('pointerup', function (e) {
+        if (!charging) return;
+        charging = false;
+        var power = Math.min(100, (performance.now() - chargeStart) / 12);
+        launchHook(aim.x, aim.y, power);
+      });
+      canvas.addEventListener('pointercancel', function () { charging = false; });
+
+      global.addEventListener('resize', function () {
+        resize();
+        if (S && S.finished === false && !rafId) { lastTs = performance.now(); rafId = requestAnimationFrame(loop); }
+      });
+    },
+
+    start: function (levelId, recentAccuracy) {
+      // 游戏页此时才显示，必须重新测量画布，否则坐标系与 DOM 尺寸不一致
+      resize();
+      var idx = Math.max(0, Math.min(4, levelId - 1));
+      var theme = global.Themes.get(levelId);
+      var params = global.Themes.adaptiveParams(idx, typeof recentAccuracy === 'number' ? recentAccuracy : 0.7);
+      S = {
+        levelIndex: idx,
+        theme: theme,
+        params: params,
+        lives: 3,
+        timeLeft: theme.timeLimit,
+        score: 0,
+        coinsEarned: 0,
+        correct: 0,
+        answered: 0,
+        combo: 0,
+        maxCombo: 0,
+        fishes: [],
+        lastWord: null,
+        current: null,
+        finished: false,
+        paused: false,
+        transition: 0,
+        autoSpeak: true,
+        hook: { state: 'idle', x: W / 2, y: H - 6, tx: 0, ty: 0, power: 0, caught: null },
+        effect: { hintUntil: 0, freezeUntil: 0, shield: false, double: false }
+      };
+      spawnQuestion();
+      emitUpdate();
+      lastTs = performance.now();
+      if (rafId) cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(loop);
+    },
+
+    pause: function () { if (S) { S.paused = true; if (rafId) { cancelAnimationFrame(rafId); rafId = null; } } },
+    resume: function () { if (S && !S.finished) { S.paused = false; lastTs = performance.now(); if (!rafId) rafId = requestAnimationFrame(loop); } },
+    stop: function () { if (S) { S.finished = true; S.paused = true; } if (rafId) { cancelAnimationFrame(rafId); rafId = null; } S = null; },
+
+    speak: speak,
+    sfxBuy: sfxBuy,
+
+    useProp: function (id) {
+      if (!S || S.finished) return { ok: false, msg: '游戏未进行中' };
+      var used = global.Shop.use(id);
+      if (!used.ok) return used;
+      var now = performance.now();
+      switch (id) {
+        case 'hint':
+          S.effect.hintUntil = now + 3000;
+          cb.onToast && cb.onToast('💡 正确答案已高亮 3 秒');
+          break;
+        case 'freeze':
+          S.effect.freezeUntil = now + 10000;
+          cb.onToast && cb.onToast('❄️ 时间冻结 10 秒');
+          break;
+        case 'shield':
+          S.effect.shield = true;
+          cb.onToast && cb.onToast('🛡️ 护盾已开启');
+          break;
+        case 'double':
+          S.effect.double = true;
+          cb.onToast && cb.onToast('💰 本关金币翻倍');
+          break;
+      }
+      return { ok: true };
+    },
+
+    toggleAutoSpeak: function (v) {
+      if (S) S.autoSpeak = typeof v === 'boolean' ? v : !S.autoSpeak;
+      return S ? S.autoSpeak : true;
+    },
+
+    getState: function () {
+      if (!S) return null;
+      return {
+        current: S.current,
+        timeLeft: S.timeLeft,
+        effect: S.effect,
+        paused: S.paused,
+        finished: S.finished,
+        canvas: { width: W, height: H },
+        fishes: S.fishes.map(function (f) {
+          return { word: f.word, x: Math.round(f.x), y: Math.round(f.y), r: Math.round(f.r), isTarget: f.isTarget, zIndex: Math.round(f.zIndex) };
+        })
+      };
+    }
+  };
+
+  global.Game = Game;
+})(window);
+
+</script>
+<script>
+/* ============================================================
+ * main.js — 主程序：页面导航、存档、关卡、单词本、商店、弹窗
+ * 依赖：vocab.js / themes.js / shop.js / game.js
+ * ============================================================ */
+(function (global) {
+  'use strict';
+
+  var SAVE_KEY = 'wordfishing_save_v1';
+  var $ = function (id) { return document.getElementById(id); };
+  var screens = ['home', 'levels', 'words', 'shop', 'game'];
+
+  var save = loadSave();
+  var currentLevel = 1;
+  var wordFilter = 0;
+  var lastAccuracy = 0.7;
+  var toastTimer = null;
+
+  function loadSave() {
+    var def = { stars: {}, cleared: {}, words: {}, helpSeen: false };
+    try {
+      var raw = localStorage.getItem(SAVE_KEY);
+      if (!raw) return def;
+      var d = JSON.parse(raw);
+      d.stars = d.stars || {}; d.cleared = d.cleared || {}; d.words = d.words || {};
+      return d;
+    } catch (e) { return def; }
+  }
+  function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+
+  /* ---------------- 通用 UI ---------------- */
+  function showScreen(name) {
+    screens.forEach(function (s) {
+      var el = $('screen-' + s);
+      if (el) el.classList.toggle('active', s === name);
+    });
+    if (name === 'home') renderHome();
+    if (name === 'levels') renderLevels();
+    if (name === 'words') renderWords();
+    if (name === 'shop') renderShop();
+    if (name !== 'game' && global.Game) global.Game.stop();
+  }
+
+  function toast(msg) {
+    var el = $('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2200);
+  }
+
+  function modal(title, bodyHtml, buttons) {
+    $('modalTitle').innerHTML = title;
+    $('modalBody').innerHTML = bodyHtml;
+    var box = $('modalBtns');
+    box.innerHTML = '';
+    (buttons || [{ label: '知道了', primary: true, onClick: closeModal }]).forEach(function (b) {
+      var btn = document.createElement('button');
+      btn.className = 'btn ' + (b.primary ? 'btn-primary' : 'btn-ghost');
+      btn.textContent = b.label;
+      btn.onclick = b.onClick;
+      box.appendChild(btn);
+    });
+    $('modalMask').classList.add('show');
+  }
+  function closeModal() { $('modalMask').classList.remove('show'); }
+  $('modalMask') && $('modalMask').addEventListener('click', function (e) {
+    if (e.target === $('modalMask')) closeModal();
+  });
+
+  /* ---------------- 首页 ---------------- */
+  function totalStars() {
+    return Object.keys(save.stars).reduce(function (s, k) { return s + (save.stars[k] || 0); }, 0);
+  }
+  function clearedCount() { return Object.keys(save.cleared).filter(function (k) { return save.cleared[k]; }).length; }
+
+  function renderHome() {
+    $('homeCoins').textContent = global.Shop.getCoins();
+    $('homeStars').textContent = totalStars();
+    $('homeCleared').textContent = clearedCount() + '/5';
+  }
+
+  /* ---------------- 关卡选择 ---------------- */
+  function isUnlocked(id) { return id === 1 || !!save.cleared[id - 1]; }
+
+  function renderLevels() {
+    $('coinsLevels').textContent = global.Shop.getCoins();
+    var tabs = $('chapterTabs');
+    tabs.innerHTML = '';
+    global.Themes.levels.forEach(function (lv) {
+      var t = document.createElement('button');
+      t.className = 'chapter-tab' + (lv.id === currentLevel ? ' active' : '') + (isUnlocked(lv.id) ? '' : ' locked');
+      t.textContent = (isUnlocked(lv.id) ? '' : '🔒 ') + lv.emoji + ' ' + lv.name;
+      t.onclick = function () {
+        if (!isUnlocked(lv.id)) { toast('先通关上一关才能解锁'); return; }
+        currentLevel = lv.id;
+        renderLevels();
+      };
+      tabs.appendChild(t);
+    });
+
+    var lv = global.Themes.get(currentLevel);
+    var info = $('chapterInfo');
+    info.innerHTML =
+      '<div class="chapter-emoji">' + lv.emoji + '</div>' +
+      '<div><h3>' + lv.name + '</h3><p>' + lv.subtitle + ' · ' + lv.desc + '</p>' +
+      '<p class="chapter-meta">目标 ' + lv.passScore + ' 题 · ' + lv.timeLimit + ' 秒 · 三星线 ' + lv.starThresholds[2] + ' 题</p></div>';
+
+    var grid = $('levelGrid');
+    grid.innerHTML = '';
+    var stars = save.stars[currentLevel] || 0;
+    var card = document.createElement('div');
+    card.className = 'level-card big';
+    card.innerHTML =
+      '<div class="level-badge">' + (save.cleared[currentLevel] ? '已通关' : '挑战中') + '</div>' +
+      '<div class="level-stars">' + [1, 2, 3].map(function (n) {
+        return '<span class="' + (n <= stars ? 'on' : '') + '">★</span>';
+      }).join('') + '</div>' +
+      '<h4>' + lv.emoji + ' ' + lv.name + '</h4>' +
+      '<p>' + lv.subtitle + '</p>' +
+      '<button class="btn btn-primary">' + (save.cleared[currentLevel] ? '再玩一次' : '开始挑战') + '</button>';
+    card.querySelector('button').onclick = function () { startGame(currentLevel); };
+    grid.appendChild(card);
+  }
+
+  function startGame(id) {
+    currentLevel = id;
+    showScreen('game');
+    $('hudLevel').textContent = '第 ' + id + ' 关';
+    $('hudLives').innerHTML = '';
+    $('promptBar').innerHTML = '';
+    $('hintChip').textContent = '';
+    global.Game.start(id, lastAccuracy);
+  }
+
+  /* ---------------- 单词本 ---------------- */
+  function renderWords() {
+    var words = Object.keys(save.words);
+    $('wordsCount').textContent = words.length;
+    var filters = $('wordFilters');
+    filters.innerHTML = '';
+    [0, 1, 2, 3, 4, 5].forEach(function (lv) {
+      var b = document.createElement('button');
+      b.className = 'filter-btn' + (wordFilter === lv ? ' active' : '');
+      b.textContent = lv === 0 ? '全部' : 'Lv.' + lv;
+      b.onclick = function () { wordFilter = lv; renderWords(); };
+      filters.appendChild(b);
+    });
+
+    var grid = $('wordGrid');
+    grid.innerHTML = '';
+    var list = words.map(function (w) { return global.Vocab.byWord(w); }).filter(Boolean);
+    if (wordFilter) list = list.filter(function (v) { return v.lv === wordFilter; });
+    list.sort(function (a, b) {
+      return (save.words[b.w] || 0) - (save.words[a.w] || 0);
+    });
+
+    if (!list.length) {
+      grid.innerHTML = '<p class="empty-tip">还没有钓到单词，去关卡里试试吧 🎣</p>';
+      return;
+    }
+    list.forEach(function (v) {
+      var card = document.createElement('div');
+      card.className = 'word-card';
+      card.innerHTML =
+        '<div class="word-card-head"><b>' + v.w + '</b><button class="speak-btn" title="朗读">🔊</button></div>' +
+        '<div class="word-zh">' + v.zh + '</div>' +
+        '<div class="word-ex">' + v.ex + '</div>' +
+        '<div class="word-ex-zh">' + v.exZh + '</div>' +
+        '<div class="word-meta">Lv.' + v.lv + ' · ' + new Date(save.words[v.w]).toLocaleDateString() + '</div>';
+      card.querySelector('.speak-btn').onclick = function () { global.Game.speak(v.w); };
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------------- 商店 ---------------- */
+  function renderShop() {
+    $('coinsShop').textContent = global.Shop.getCoins();
+    var grid = $('shopGrid');
+    grid.innerHTML = '';
+    global.Shop.items.forEach(function (item) {
+      var owned = global.Shop.getInventory()[item.id] || 0;
+      var card = document.createElement('div');
+      card.className = 'shop-card';
+      card.innerHTML =
+        '<div class="shop-emoji">' + item.emoji + '</div>' +
+        '<h4>' + item.name + '</h4>' +
+        '<p class="shop-desc">' + item.desc + '</p>' +
+        '<div class="shop-owned">背包：' + owned + '</div>' +
+        '<button class="btn btn-primary btn-sm">🪙 ' + item.price + ' 购买</button>';
+      card.querySelector('button').onclick = function () {
+        var r = global.Shop.buy(item.id);
+        toast(r.msg);
+        if (r.ok) { global.Game.sfxBuy(); renderShop(); }
+      };
+      grid.appendChild(card);
+    });
+  }
+
+  /* ---------------- 游戏 HUD 与弹窗 ---------------- */
+  function updateHud(h) {
+    $('hudCoins').textContent = h.coins;
+    $('hudScore').textContent = '⭐ ' + h.score;
+    $('hudTime').textContent = '⏱ ' + h.time;
+    $('hudLives').innerHTML = Array.apply(null, Array(3)).map(function (_, i) {
+      return '<span class="' + (i < h.lives ? '' : 'lost') + '">❤️</span>';
+    }).join('');
+    renderPropBar();
+  }
+
+  function onQuestion(zh, word) {
+    $('promptBar').innerHTML =
+      '<span class="prompt-label">钓起这个单词</span>' +
+      '<span class="prompt-word">' + zh + '</span>' +
+      '<button class="prompt-speak" title="听发音">🔊</button>';
+    $('promptBar').querySelector('.prompt-speak').onclick = function () { global.Game.speak(word); };
+    $('hintChip').textContent = '按住水面蓄力，松手甩竿 · 点 🔊 听发音';
+  }
+
+  function renderPropBar() {
+    var bar = $('propBar');
+    var inv = global.Shop.getInventory();
+    bar.innerHTML = global.Shop.items.map(function (it) {
+      return '<button class="prop-btn" data-id="' + it.id + '" title="' + it.detail + '">' +
+        '<span class="prop-emoji">' + it.emoji + '</span>' +
+        '<span class="prop-name">' + it.name + '</span>' +
+        '<span class="prop-count">' + (inv[it.id] || 0) + '</span>' +
+        '</button>';
+    }).join('');
+    Array.prototype.forEach.call(bar.querySelectorAll('.prop-btn'), function (btn) {
+      btn.onclick = function () {
+        var r = global.Game.useProp(btn.getAttribute('data-id'));
+        toast(r.msg);
+        renderPropBar();
+      };
+    });
+  }
+
+  function onFinish(r) {
+    lastAccuracy = r.answered ? r.correct / r.answered : 0;
+    if (r.passed) {
+      save.cleared[r.levelId] = true;
+      save.stars[r.levelId] = Math.max(save.stars[r.levelId] || 0, r.stars);
+      persist();
+    }
+    var starHtml = [1, 2, 3].map(function (n) {
+      return '<span class="' + (n <= r.stars ? 'on' : '') + '">★</span>';
+    }).join('');
+    var body =
+      '<div class="result-stars">' + starHtml + '</div>' +
+      '<div class="result-grid">' +
+      '<div><b>' + r.correct + '</b><small>答对</small></div>' +
+      '<div><b>' + r.answered + '</b><small>作答</small></div>' +
+      '<div><b>' + r.maxCombo + '</b><small>最高连击</small></div>' +
+      '<div><b>' + r.coinsEarned + '</b><small>获得金币</small></div>' +
+      '</div>' +
+      '<p class="result-tip">' + (r.passed ? '恭喜通关！下一关已解锁 🎉' : (r.timeUp ? '时间到！再接再厉 💪' : '生命耗尽，再来一次吧 💪')) + '</p>';
+
+    var buttons = [];
+    if (r.passed && r.levelId < 5) {
+      buttons.push({ label: '下一关 →', primary: true, onClick: function () { closeModal(); startGame(r.levelId + 1); } });
+    }
+    buttons.push({ label: '再玩一次', primary: !r.passed, onClick: function () { closeModal(); startGame(r.levelId); } });
+    buttons.push({ label: '返回关卡', primary: false, onClick: function () { closeModal(); showScreen('levels'); } });
+    var title = r.passed ? '🎉 通关！' : (r.timeUp ? '⏱ 时间到' : '💔 生命耗尽');
+    modal(title, body, buttons);
+  }
+
+  /* ---------------- 玩法说明 ---------------- */
+  function showHelp() {
+    var body =
+      '<div class="help-list">' +
+      '<p><b>🎯 目标</b>：根据上方中文提示，钓起写有对应英文单词的那条鱼。</p>' +
+      '<p><b>🎣 操作</b>：在水面按住鼠标/手指蓄力，松手甩竿。蓄力越久，鱼钩飞得越快。</p>' +
+      '<p><b>❤️ 生命</b>：初始 3 条，钓错扣 1 条；钓对得金币，连击还有额外奖励。</p>' +
+      '<p><b>🔊 发音</b>：点题目旁的喇叭按钮可听单词读音，钓对时也会自动朗读。</p>' +
+      '<p><b>🛒 道具</b>：金币可在商店购买提示、冻结时间、护盾、双倍金币。</p>' +
+      '<p><b>🏁 关卡</b>：五个难度等级，逐关解锁；单词从日常词到进阶词。</p>' +
+      '</div>';
+    modal('玩法说明 · 五種关卡', body, [{ label: '开始吧', primary: true, onClick: function () { closeModal(); save.helpSeen = true; persist(); } }]);
+  }
+
+  /* ---------------- 事件绑定 ---------------- */
+  function bind() {
+    $('btnPlay').onclick = function () { showScreen('levels'); };
+    $('btnShopHome').onclick = function () { showScreen('shop'); };
+    $('btnWordsHome').onclick = function () { showScreen('words'); };
+    $('btnHelp').onclick = showHelp;
+
+    $('btnQuit').onclick = function () { global.Game.stop(); showScreen('levels'); };
+    $('btnPause').onclick = function () {
+      var s = global.Game.getState();
+      if (!s) return;
+      if (s.paused) {
+        global.Game.resume();
+        $('btnPause').textContent = '⏸';
+        closeModal();
+      } else {
+        global.Game.pause();
+        $('btnPause').textContent = '▶';
+        modal('已暂停', '<p style="text-align:center">休息一下，准备好继续钓鱼 🎣</p>', [
+          { label: '继续', primary: true, onClick: function () { global.Game.resume(); $('btnPause').textContent = '⏸'; closeModal(); } },
+          { label: '退出关卡', primary: false, onClick: function () { global.Game.stop(); $('btnPause').textContent = '⏸'; closeModal(); showScreen('levels'); } }
+        ]);
+      }
+    };
+
+    Array.prototype.forEach.call(document.querySelectorAll('[data-back]'), function (btn) {
+      btn.onclick = function () { showScreen(btn.getAttribute('data-back')); };
+    });
+  }
+
+  /* ---------------- 启动 ---------------- */
+  function init() {
+    global.Game.init($('gameCanvas'), {
+      onUpdate: updateHud,
+      onQuestion: onQuestion,
+      onToast: toast,
+      onFinish: onFinish,
+      onWordCaught: function (word) {
+        save.words[word] = Date.now();
+        persist();
+      }
+    });
+    bind();
+    renderHome();
+    showScreen('home');
+    if (!save.helpSeen) setTimeout(showHelp, 400);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})(window);
+
+</script>
+</body>
+</html>

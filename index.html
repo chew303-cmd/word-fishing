@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="iP4Wwi5uPGqXojQEERb9Ko">
+<head data-page-node-id="4EpyRR0MaHaoGhtPzlmau6">
+<meta charset="UTF-8" data-page-node-id="ky3NA43G4BD4zEDCFqUAb5" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" data-page-node-id="baUtDOa8H2zDKn00zF1YOc" />
+<title>单词钓鱼 · Word Fishing</title>
+<link rel="stylesheet" href="css/style.css" data-page-node-id="QSejHxBSLqhxctJy5qVjXN" />
+</head>
+<body data-page-node-id="g48jAH7k5MOyHLwiYN6X8j">
+<div id="app" data-page-node-id="Lc1v7MPOW2EKBJ1cGYaivp">
+
+  <!-- ============================ 首页 ============================ -->
+  <section class="screen active" id="screen-home" data-page-node-id="psQpCrfUwTfUCIFblAcWvd">
+    <div class="home-waves" data-page-node-id="XLlD1Fm5jyUbBevD5d527q">
+      <div class="hw hw1" data-page-node-id="iExWlnZ3RXqxir8APpdvY8"></div>
+      <div class="hw hw2" data-page-node-id="viOzV6d20g1nPobsK23evA"></div>
+      <div class="hw hw3" data-page-node-id="INcEWlR6lcE0Ses9fHBXxp"></div>
+    </div>
+    <div class="home-inner" data-page-node-id="NDH98msgUenxEotwUwH6KH">
+      <div class="logo" data-page-node-id="SmyPqZS6AGpMh6l6JKJruh">
+        <div class="logo-emoji" data-page-node-id="QzqHTSFrpd48dPGSiwjLBC">🎣</div>
+        <h1 data-page-node-id="2RjK82RwZiESBz6qFkHpWD">单词钓鱼</h1>
+        <p class="sub" data-page-node-id="9Pwo52YWXmEZpvfQogT74r">Word Fishing · 钓起单词，赚金币，换道具</p>
+      </div>
+
+      <div class="home-stats" data-page-node-id="gCy8JKTHBG2QUIFkTq93Ci">
+        <div class="stat-card" data-page-node-id="9PC1JBD0xFqCFCqNVsB7vC"><span class="si" data-page-node-id="EBMBGds3xPxj5gv7H2DmiO">🪙</span><b id="homeCoins" data-page-node-id="AzGGy4pZOIGoFLZzzuXHE8">0</b><small data-page-node-id="vNAiiJyE81KmdEdKbDSWmq">金币</small></div>
+        <div class="stat-card" data-page-node-id="MpYEMblDpdOfrRdfCZ3bhg"><span class="si" data-page-node-id="PWTRQJxCZSmGMKKAlyUuUJ">⭐</span><b id="homeStars" data-page-node-id="eyLOfBRUhWGDSuEfEShyey">0</b><small data-page-node-id="tR58Lnwdzefn7AwouUUOAs">星星</small></div>
+        <div class="stat-card" data-page-node-id="KtF789MjLNcsDVeKKpXYVA"><span class="si" data-page-node-id="RfkhY516RClV8zaLgsejiI">🏁</span><b id="homeCleared" data-page-node-id="ODxrvE8TIy5eAIeC5i6ugB">0</b><small data-page-node-id="Rm6BzTsMTLfBoUqhzMBJmK">通关</small></div>
+      </div>
+
+      <div class="home-btns" data-page-node-id="G8h54EnKNtILLDAM79Ysdk">
+        <button class="btn btn-primary btn-lg" id="btnPlay" data-page-node-id="nZXYzV8wcqcaIyuR2Xr6Ry">开始钓鱼</button>
+        <div class="home-row" data-page-node-id="mtTxzgLoif0Jz2O00zQBlv">
+          <button class="btn btn-ghost btn-lg" id="btnShopHome" data-page-node-id="rEHbQh5L5zfa6q1r22N9MY">🛒 道具商店</button>
+          <button class="btn btn-ghost btn-lg" id="btnWordsHome" data-page-node-id="HcBSYns0xAA9j1G8BwpJzx">📖 我的单词本</button>
+        </div>
+      </div>
+
+      <button class="link-btn" id="btnHelp" data-page-node-id="fbOYE6xIquACkvw7ZqosLQ">玩法说明 · 五種关卡</button>
+      <p class="home-tip" data-page-node-id="CIr4AhoEXy9NH1pLohBQFq">按住水面蓄力，松手甩竿，把正确的那条单词鱼钓起来</p>
+    </div>
+  </section>
+
+  <!-- ========================== 关卡选择 ========================== -->
+  <section class="screen" id="screen-levels" data-page-node-id="UQ1fcK4ObVsRTQOOnMEKAu">
+    <header class="topbar" data-page-node-id="K9bgL8JMVu0cUFiZS3MmQD">
+      <button class="btn btn-icon" data-back="home" data-page-node-id="lwT66jYvJHSsifEaBnVSNH">←</button>
+      <h2 data-page-node-id="CPTgav14d3weCiwSn5Tm7S">选择关卡</h2>
+      <div class="coin-pill" data-page-node-id="TjJy2DrYj0ID0HApxx1ZJU">🪙 <b id="coinsLevels" data-page-node-id="Dg727OQqFlpCgB20Oh2GX4">0</b></div>
+    </header>
+    <div class="levels-body" data-page-node-id="FCoMar2ATHpEjn48SYyVzE">
+      <div class="chapter-tabs" id="chapterTabs" data-page-node-id="oDR33nnZOcloxRwnIoOS1B"></div>
+      <div class="chapter-info" id="chapterInfo" data-page-node-id="xlje5x4xAnJEmeDlxugYVR"></div>
+      <div class="level-grid" id="levelGrid" data-page-node-id="wqef58JfJ1DHC6m7WujHg7"></div>
+    </div>
+  </section>
+
+  <!-- ============================ 单词本 ============================ -->
+  <section class="screen" id="screen-words" data-page-node-id="p81DBpgL4q6pOEi6y1Be1q">
+    <header class="topbar" data-page-node-id="AKb8Asw2Rh4CPFVd7CbjZM">
+      <button class="btn btn-icon" data-back="home" data-page-node-id="2yPKWLHRLHSsNhKTZaIf34">←</button>
+      <h2 data-page-node-id="itoZ7UfIBdE2DYfKOLvfFD">我的单词本</h2>
+      <div class="coin-pill" data-page-node-id="EYaacAtmKK3kx5dlbTgfjY">📖 <b id="wordsCount" data-page-node-id="4HR265JDoCgErbWUBBJg16">0</b> 个</div>
+    </header>
+    <div class="shop-body" data-page-node-id="Q89cGEIvnpC0ldLRo7a3nR">
+      <p class="shop-tip" id="wordsTip" data-page-node-id="KtJeB9VQPWoWSZ0NMgxFhZ">每钓到一个正确的单词，它就会被记到这里。多回来看两眼，单词就记住了 ✨</p>
+      <div class="word-filters" id="wordFilters" data-page-node-id="nGq6y5EWPaBEyj6nSFhy2A"></div>
+      <div class="word-grid" id="wordGrid" data-page-node-id="sOYbukm1VMCKkPXDeE9bGL"></div>
+    </div>
+  </section>
+
+  <!-- ============================ 商店 ============================ -->
+  <section class="screen" id="screen-shop" data-page-node-id="XqA8buliJv1YwyUt8EwJxW">
+    <header class="topbar" data-page-node-id="tQnoOsAOieT7AydF6Cm7pe">
+      <button class="btn btn-icon" data-back="levels" data-page-node-id="7ieukvBYclHJxexNFEDYkA">←</button>
+      <h2 data-page-node-id="fy9MRiXWQSTsgKPPwQlKLm">道具商店</h2>
+      <div class="coin-pill" data-page-node-id="GlTXD6Avu1nFCQXC8eXmzX">🪙 <b id="coinsShop" data-page-node-id="aNYeii3fCPqVEdyNfZ7dnm">0</b></div>
+    </header>
+    <div class="shop-body" data-page-node-id="fpYepIiT0wjW69P3P0OQkS">
+      <p class="shop-tip" data-page-node-id="8Nppdb3f7e5tZJFWH7OcM0">钓到的单词越难，赚到的金币越多。用金币把道具装进背包，钓鱼时随时使用 👇</p>
+      <div class="shop-grid" id="shopGrid" data-page-node-id="3fnozB3se9l61accnOBDoN"></div>
+    </div>
+  </section>
+
+  <!-- ============================ 游戏 ============================ -->
+  <section class="screen screen-game" id="screen-game" data-page-node-id="EhCrLHuLXWBrcrujtEyomO">
+    <header class="hud" data-page-node-id="LRPf6FK8XKv925hD8npdot">
+      <button class="btn btn-icon" id="btnQuit" data-page-node-id="R35PMi5gQ93QYWd6hXuKHD">←</button>
+      <div class="hud-mid" data-page-node-id="QdDEBO2O940Hs4tAqLlOEk">
+        <div class="hud-lives" id="hudLives" data-page-node-id="r20R1LGVU6rFgI8nZBEY54"></div>
+        <div class="hud-level" id="hudLevel" data-page-node-id="g2EgNI3AzopzLBPIaC737O">第 1 关</div>
+      </div>
+      <div class="hud-right" data-page-node-id="sqdFaTrPW5o5xP7i3THSLA">
+        <div class="hud-chip" id="hudScore" data-page-node-id="YZpTJzjlkHCi4rjf0liQ8a">⭐ 0</div>
+        <div class="hud-chip coin" id="hudCoins" data-page-node-id="w1nH77SL0k7MNFKNvmJxqz">🪙 0</div>
+        <div class="hud-chip timer" id="hudTime" data-page-node-id="2KLGhgkfxqI2ElWtU36BVj">⏱ 90</div>
+        <button class="btn btn-icon small" id="btnPause" data-page-node-id="horUyK78tP0He5QSQsZdvP">⏸</button>
+      </div>
+    </header>
+
+    <div class="prompt-bar" id="promptBar" data-page-node-id="BDbxma5tAMYfUn3IZJUJV2"></div>
+
+    <div class="canvas-wrap" id="canvasWrap" data-page-node-id="CcNGhXPdw8CgFdYijpIvx2">
+      <canvas id="gameCanvas" data-page-node-id="FL0ZZA0IRMrMg7Omn2BDEU"></canvas>
+      <div class="hint-chip" id="hintChip" data-page-node-id="Be4FXEMH7GhuNMZlFMHA3Z"></div>
+    </div>
+
+    <div class="prop-bar" id="propBar" data-page-node-id="j4rfukiBVmAmCY5HOXXt5P"></div>
+  </section>
+
+</div>
+
+<!-- ============================ 弹窗 ============================ -->
+<div class="modal-mask" id="modalMask" data-page-node-id="MeTVS4GpjG0FyqhVfqzZ88">
+  <div class="modal" id="modalBox" data-page-node-id="KlJrdBQXE6T3JE1tCSM9PZ">
+    <h3 id="modalTitle" data-page-node-id="nkgxMaXd6jgDemkhyH6kXQ"></h3>
+    <div id="modalBody" data-page-node-id="JR98q8oRheSqFOWF99NQbx"></div>
+    <div class="modal-btns" id="modalBtns" data-page-node-id="hKXKmYCP7XU4ob95I5C9Nt"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" data-page-node-id="zYlpvdfN0W8ox2W5rhGMjG"></div>
+
+<script src="js/vocab.js"></script>
+<script src="js/themes.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/game.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
